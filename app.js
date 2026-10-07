@@ -868,26 +868,17 @@ const AM = [
   ["fournisseurs", "Fournisseurs"]
 ];
 
-window.editProduct = async (id) => {
-  const p = id ? P.find(x => x.id === id) : {};
-  const newName = prompt("Nom du produit :", p.n || "");
-  if (!newName) return;
-  const newRef = prompt("Référence :", p.r || "GX-...");
-  const newCost = parseFloat(prompt("Coût d'achat HT (DT) :", p.cost || 0)) || 0;
-  const newCat = prompt("Catégorie (nett, hyg, bur, cui, hot, que) :", p.cat || "nett");
-  
+window.saveProductFromForm = async (id) => {
   const payload = {
-    ...p,
-    n: newName,
-    r: newRef,
-    cat: newCat,
-    c: p.c || "Unité",
-    b: p.b || "Pro",
-    av: p.av || "Sur commande",
-    d: p.d || "",
-    cost: newCost,
-    tr: p.tr || 2,
-    mg: p.mg || 18
+    ...(window._tempProduct || {}),
+    r: document.getElementById('f_r').value,
+    n: document.getElementById('f_n').value,
+    cat: document.getElementById('f_cat').value,
+    b: document.getElementById('f_b').value,
+    c: document.getElementById('f_c').value,
+    av: document.getElementById('f_av').value,
+    cost: parseFloat(document.getElementById('f_cost').value) || 0,
+    d: document.getElementById('f_d').value
   };
   
   if (id) {
@@ -899,7 +890,7 @@ window.editProduct = async (id) => {
   }
   
   P = await window.GLovariDB.getProducts();
-  go();
+  location.hash = "/admin/produits";
 };
 
 window.deleteProduct = async (id) => {
@@ -929,7 +920,7 @@ R["/admin"] = async (a) => {
     bodyContent = `
       <div style="display:flex; justify-content:space-between; align-items:center;">
         <h2>Catalogue Produits B2B</h2>
-        <button class="btn p s" onclick="editProduct()">+ Ajouter un produit</button>
+        <a class="btn p s" href="#/admin/produit-edit">+ Ajouter un produit</a>
       </div>
       <div class="c sc" style="margin-top:10px;">
         <table>
@@ -945,7 +936,7 @@ R["/admin"] = async (a) => {
                 <td>${p.c}</td>
                 <td>${p.cost} DT</td>
                 <td>
-                  <button class="btn s" onclick="editProduct('${p.id}')">Éditer</button>
+                  <a class="btn s" href="#/admin/produit-edit/${p.id}">Éditer</a>
                   <button class="btn s" onclick="deleteProduct('${p.id}')">✕</button>
                 </td>
               </tr>
@@ -971,6 +962,65 @@ R["/admin"] = async (a) => {
           </tbody>
         </table>
       </div>
+    `;
+  } else if (tab === "produit-edit") {
+    const pid = a[1];
+    const p = pid ? P.find(x => x.id === pid) : { r: "GX-", cat: "nett", av: "Sur commande", cost: 0, tr: 2, mg: 18 };
+    window._tempProduct = p;
+
+    bodyContent = `
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h2>${pid ? "Éditer le produit" : "Nouveau produit"}</h2>
+        <a class="btn s" href="#/admin/produits">← Retour au catalogue</a>
+      </div>
+      <form class="c f" style="margin-top:16px;" onsubmit="event.preventDefault(); saveProductFromForm('${pid || ''}')">
+        <div class="g g2">
+          <div>
+            <label>Référence (ex: GX-NET-123)</label>
+            <input id="f_r" value="${p.r}" required>
+          </div>
+          <div>
+            <label>Nom du produit</label>
+            <input id="f_n" value="${p.n || ''}" required>
+          </div>
+          <div>
+            <label>Catégorie</label>
+            <select id="f_cat">
+              ${CATS.map(c => `<option value="${c[0]}" ${p.cat===c[0]?'selected':''}>${c[1]} ${c[2]}</option>`).join("")}
+            </select>
+          </div>
+          <div>
+            <label>Marque</label>
+            <input id="f_b" value="${p.b || ''}">
+          </div>
+          <div>
+            <label>Conditionnement (ex: Carton de 4, Unité)</label>
+            <input id="f_c" value="${p.c || ''}">
+          </div>
+          <div>
+            <label>Disponibilité</label>
+            <select id="f_av">
+              <option ${(p.av||'').includes('stock')?'selected':''}>En stock partenaire</option>
+              <option ${(p.av||'').includes('commande')?'selected':''}>Sur commande (3-5 j)</option>
+            </select>
+          </div>
+          <div>
+            <label>Coût d'achat HT (DT)</label>
+            <input type="number" step="0.001" id="f_cost" value="${p.cost || 0}">
+          </div>
+          <div>
+            <label>Image du produit (Bientôt)</label>
+            <input type="file" id="f_pic" disabled title="Fonctionnalité d'ajout de photo à venir !">
+          </div>
+        </div>
+        <div style="margin-top:16px;">
+          <label>Description détaillée / Fiche technique</label>
+          <textarea id="f_d" rows="4">${p.d || ''}</textarea>
+        </div>
+        <div style="margin-top: 24px;">
+          <button class="btn p" type="submit">💾 Enregistrer le produit</button>
+        </div>
+      </form>
     `;
   } else if (tab === "fournisseurs") {
     bodyContent = `<h2>Fournisseurs</h2><div class="c">Gestion des fournisseurs à venir...</div>`;
