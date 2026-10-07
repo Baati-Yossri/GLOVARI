@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>GLovari X Distribution — Approvisionnement professionnel B2B en Tunisie</title>
+  <meta name="description" content="Fournisseur B2B en Tunisie : hygiène, nettoyage, fournitures de bureau, cuisine, hôtellerie, quincaillerie et peinture pro. Un seul interlocuteur, un devis global optimisé.">
+  <link rel="icon" type="image/png" href="logo.png">
+
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Design System & Styles -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- En-tête principal -->
+  <header>
+    <div class="w bar">
+      <a href="#/" class="logo" aria-label="Accueil GLovari">
+        <img src="logo.png" alt="GLovari X Distribution Logo" onerror="this.outerHTML='<span class=\'lg\'>X</span>'">
+      </a>
+
+      <nav id="nav" aria-label="Navigation principale"></nav>
+
+      <div style="display:flex; align-items:center; gap:8px;">
+        <select id="lang" class="btn s" aria-label="Choix de la langue">
+          <option value="fr">FR</option>
+          <option value="en">EN</option>
+          <option value="ar">AR</option>
+        </select>
+
+        <a class="btn s" href="#/introuvable" id="b1">Besoin spécifique ?</a>
+        <a class="btn p s" href="#/demande" id="b2">Demander un devis</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Conteneur applicatif dynamique -->
+  <main id="app"></main>
+
+  <!-- Bouton flottant d'assistance -->
+  <a href="#/introuvable" class="btn p pill" id="nf">❓ Besoin spécifique ?</a>
+
+  <!-- Barre de navigation mobile inférieure -->
+  <nav id="bn" aria-label="Navigation mobile">
+    <a href="#/"><b>🏠</b>Accueil</a>
+    <a href="#/produits"><b>🔎</b>Produits</a>
+    <a href="#/demande"><b>📋</b>Mon devis</a>
+    <a href="#/suivi"><b>📡</b>Suivi direct</a>
+  </nav>
+
+  <!-- Notification Toast -->
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Pied de page -->
+  <footer>
+    <div class="w">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:20px; margin-bottom:24px;">
+        <div>
+          <b style="color:var(--tx); font-size:16px;">GLovari X Distribution</b>
+          <p class="mu s13" style="margin:4px 0 0; max-width:420px;">
+            Centralisation des achats et approvisionnement professionnel multi-catégories pour les entreprises en Tunisie.
+          </p>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:6px;">
+          <b>Assistance directe</b>
+          <span class="mu s13">📞 +216 92 941 212</span>
+          <span class="mu s13">✉ glovari.distribution@gmail.com</span>
+          <a target="_blank" rel="noopener" href="https://wa.me/21692941212" style="color:var(--or); font-weight:700;">
+            💬 Support WhatsApp B2B
+          </a>
+        </div>
+      </div>
+
+      <div style="padding-top:16px; border-top:1px solid var(--bd); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+        <div>
+          <a href="#/apropos">À propos</a>
+          <a href="#/produits">Catalogue</a>
+          <a href="#/demande">Demande de devis</a>
+          <a href="#/suivi">Suivi en direct</a>
+          <a href="#/admin">Espace Admin</a>
+        </div>
+        <div class="mu s12">
+          © 2026 GLovari X Distribution — Tunis, Tunisie. Tous droits réservés.
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Firebase v10 CDN Scripts (Compat Mode pour intégration directe) -->
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+
+  <!-- Configuration Firebase & Couche de données Firestore -->
+  <script src="firebase-config.js"></script>
+
+  <!-- Logique applicative & Routeur -->
+  <script src="app.js"></script>
+</body>
+</html>
