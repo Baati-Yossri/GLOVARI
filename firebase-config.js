@@ -58,18 +58,152 @@ let isFirestoreConnected = false;
 const LOCAL_STORAGE_KEY = "gx_quotes_db";
 const LOCAL_PRODUCTS_KEY = "gx_products_db";
 
-// -- Données Produits initiales (Catalogue de base) --
+// -- Données Produits initiales (Catalogue de base avec photos haute définition) --
 const DEFAULT_PRODUCTS = [
-  { id: "GX-NET-101", r: "GX-NET-101", n: "Détergent sols concentré 5L", cat: "nett", c: "Carton de 4 bidons", b: "Ecolab-type", av: "En stock partenaire", d: "Dilution 1:100, parfum frais persistant", cost: 62, tr: 4, mg: 18 },
-  { id: "GX-NET-118", r: "GX-NET-118", n: "Désinfectant surfaces virucide 1L", cat: "nett", c: "Carton de 12", b: "Sanitec", av: "Sur commande (3-5 j)", d: "Norme EN 1276 & EN 14476", cost: 48, tr: 3, mg: 18 },
-  { id: "GX-NET-140", r: "GX-NET-140", n: "Microfibres 40x40 (lot 10)", cat: "nett", c: "Sachet de 10", b: "ProClean", av: "En stock partenaire", d: "Haute densité, lavable 300 cycles", cost: 9, tr: 1, mg: 18 },
-  { id: "GX-NET-155", r: "GX-NET-155", n: "Eau de Javel concentrée 5L", cat: "nett", c: "Carton de 4", b: "Sanitec", av: "En stock partenaire", d: "9,6% chlore actif dégraissant", cost: 14, tr: 1, mg: 18 },
-  { id: "GX-HYG-201", r: "GX-HYG-201", n: "Papier toilette jumbo maxi", cat: "hyg", c: "Palette 40 colis", b: "Softy Pro", av: "Sur commande (2-4 j)", d: "Pure ouate 2 plis, 300 m", cost: 95, tr: 8, mg: 18 },
-  { id: "GX-HYG-214", r: "GX-HYG-214", n: "Essuie-mains pliés en Z", cat: "hyg", c: "Carton de 20 paquets", b: "Softy Pro", av: "En stock partenaire", d: "Blanc gaufré, 2 plis absorption rapide", cost: 38, tr: 3, mg: 18 },
-  { id: "GX-BUR-301", r: "GX-BUR-301", n: "Papier reprographie A4 80g", cat: "bur", c: "Carton de 5 ramettes", b: "Premium Print", av: "En stock partenaire", d: "500 feuilles/ramette, blancheur CIE 160", cost: 88, tr: 4, mg: 18 },
-  { id: "GX-CUI-401", r: "GX-CUI-401", n: "Film étirable alimentaire 300m", cat: "cui", c: "Carton de 6 rouleaux", b: "FreshWrap", av: "En stock partenaire", d: "Largeur 45 cm, contact direct agréé", cost: 54, tr: 3, mg: 18 },
-  { id: "GX-HOT-501", r: "GX-HOT-501", n: "Kit amenities chambre hôtel", cat: "hot", c: "Carton de 500 kits", b: "Hôtelia", av: "Sur commande (7-10 j)", d: "Savonnette végétale, shampoing, gel douche", cost: 420, tr: 15, mg: 18 },
-  { id: "GX-PEI-601", r: "GX-PEI-601", n: "Peinture acrylique mate intérieur 25 kg", cat: "que", c: "Seau de 25 kg", b: "Pro", av: "Sur commande (3-5 j)", d: "Blanc pur, haut pouvoir couvrant lavable", cost: 75, tr: 5, mg: 15 }
+  { 
+    id: "GX-NET-101", 
+    r: "GX-NET-101", 
+    n: "Détergent sols concentré 5L", 
+    cat: "nett", 
+    c: "Carton de 4 bidons", 
+    b: "Ecolab-type", 
+    av: "En stock partenaire", 
+    d: "Dilution 1:100, formule professionnelle avec parfum frais persistant pour carrelages et sols industriels.", 
+    cost: 62, tr: 4, mg: 18,
+    img: "https://images.unsplash.com/photo-1585421514738-01798e348b17?auto=format&fit=crop&w=500&q=80"
+  },
+  { 
+    id: "GX-NET-118", 
+    r: "GX-NET-118", 
+    n: "Désinfectant surfaces virucide 1L", 
+    cat: "nett", 
+    c: "Carton de 12 flacons", 
+    b: "Sanitec", 
+    av: "Sur commande (3-5 j)", 
+    d: "Norme EN 1276 & EN 14476, désinfection rapide pour cliniques, cuisines et sanitaires sans rinçage.", 
+    cost: 48, tr: 3, mg: 18,
+    img: "https://images.unsplash.com/photo-1584744982491-665216d95f8b?auto=format&fit=crop&w=500&q=80"
+  },
+  { 
+    id: "GX-NET-140", 
+    r: "GX-NET-140", 
+    n: "Microfibres professionnelles 40x40 (lot 10)", 
+    cat: "nett", 
+    c: "Sachet de 10 pièces", 
+    b: "ProClean", 
+    av: "En stock partenaire", 
+    d: "Haute densité 320g/m², lavable 300 cycles machine, 4 couleurs de zonage HACCP.", 
+    cost: 9, tr: 1, mg: 18,
+    img: "https://images.unsplash.com/photo-1628177142898-93e36e4e3a50?auto=format&fit=crop&w=500&q=80"
+  },
+  { 
+    id: "GX-NET-155", 
+    r: "GX-NET-155", 
+    n: "Eau de Javel concentrée 5L (12°)", 
+    cat: "nett", 
+    c: "Carton de 4 bidons", 
+    b: "Sanitec", 
+    av: "En stock partenaire", 
+    d: "Dégraissant, blanchissant et désinfectant puissant pour sanitaires, sols et collectivités.", 
+    cost: 14, tr: 1, mg: 18,
+    img: "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=500&q=80"
+  },
+  { 
+    id: "GX-HYG-201", 
+    r: "GX-HYG-201", 
+    n: "Papier toilette jumbo maxi pro", 
+    cat: "hyg", 
+    c: "Palette 40 colis (6 rlxs/colis)", 
+    b: "Softy Pro", 
+    av: "En stock partenaire", 
+    d: "Pure ouate de cellulose 2 plis gaufrée, longueur 300 m par rouleau, mandrin standard 60mm.", 
+    cost: 95, tr: 8, mg: 18,
+    img: "https://images.unsplash.com/photo-1584556812952-905ffd0c611a?auto=format&fit=crop&w=500&q=80"
+  },
+  { 
+    id: "GX-HYG-214", 
+    r: "GX-HYG-214", 
+    n: "Essuie-mains enchevêtrés pliés en Z", 
+    cat: "hyg", 
+    c: "Carton de 20 paquets (3 800 f)", 
+    b: "Softy Pro", 
+    av: "En stock partenaire", 
+    d: "Blanc gaufré ultra-absorbant, 2 plis, contact direct avec les aliments agréé pour restaurants et sanitaires.", 
+    cost: 38, tr: 3, mg: 18,
+    img: "https://images.unsplash.com/photo-1583947215259-38e31be8751f?auto=format&fit=crop&w=500&q=80"
+  },
+  { 
+    id: "GX-BUR-301", 
+    r: "GX-BUR-301", 
+    n: "Papier reprographie A4 80g Blanc", 
+    cat: "bur", 
+    c: "Carton de 5 ramettes (2500 feuilles)", 
+    b: "Premium Print", 
+    av: "En stock partenaire", 
+    d: "Blancheur CIE 160, certifié FSC, passage zéro bourrage garanti sur copieurs et imprimantes pro.", 
+    cost: 88, tr: 4, mg: 18,
+    img: "https://images.unsplash.com/photo-1586075010923-2dd4570fb338?auto=format&fit=crop&w=500&q=80"
+  },
+  { 
+    id: "GX-CUI-401", 
+    r: "GX-CUI-401", 
+    n: "Film étirable alimentaire pro 300m", 
+    cat: "cui", 
+    c: "Carton de 6 rouleaux", 
+    b: "FreshWrap", 
+    av: "En stock partenaire", 
+    d: "Largeur 45 cm avec boîte distributrice coupante, film étirable haute adhérence agréé contact gras.", 
+    cost: 54, tr: 3, mg: 18,
+    img: "https://images.unsplash.com/photo-1584473457406-6240486418e9?auto=format&fit=crop&w=500&q=80"
+  },
+  { 
+    id: "GX-HOT-501", 
+    r: "GX-HOT-501", 
+    n: "Kit d'accueil & amenities hôtel 4/5*", 
+    cat: "hot", 
+    c: "Carton de 250 kits complets", 
+    b: "Hôtelia Prestige", 
+    av: "Sur commande (5-7 j)", 
+    d: "Flacons 30ml shampoing, gel douche, lait corps et savonnette végétale 20g sous pli plissé.", 
+    cost: 420, tr: 15, mg: 18,
+    img: "https://images.unsplash.com/photo-1616046229478-9901c5536a45?auto=format&fit=crop&w=500&q=80"
+  },
+  { 
+    id: "GX-PEI-601", 
+    r: "GX-PEI-601", 
+    n: "Peinture acrylique mate pro intérieur 25 kg", 
+    cat: "que", 
+    c: "Seau pro de 25 kg", 
+    b: "Astral Pro", 
+    av: "Sur commande (3-5 j)", 
+    d: "Blanc pur haut pouvoir couvrant, monocouche lavable, rendement 9m²/kg pour rénovation rapide.", 
+    cost: 75, tr: 5, mg: 15,
+    img: "https://images.unsplash.com/photo-1589939705384-5185137a7f0f?auto=format&fit=crop&w=500&q=80"
+  },
+  { 
+    id: "GX-HYG-220", 
+    r: "GX-HYG-220", 
+    n: "Savon liquide mains antibactérien 5L", 
+    cat: "hyg", 
+    c: "Carton de 4 bidons de 5L", 
+    b: "Sanitec Pro", 
+    av: "En stock partenaire", 
+    d: "Formule douce enrichie à la glycérine, parfum neutre amande, recharge économique pour distributeurs muraux.", 
+    cost: 32, tr: 3, mg: 18,
+    img: "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=500&q=80"
+  },
+  { 
+    id: "GX-CUI-420", 
+    r: "GX-CUI-420", 
+    n: "Gobelets carton café 20cl écologiques", 
+    cat: "cui", 
+    c: "Carton de 1000 unités (20x50)", 
+    b: "EcoCup Pro", 
+    av: "En stock partenaire", 
+    d: "Carton kraft double paroi isotherme recyclable pour machines à café et buvettes d'entreprise.", 
+    cost: 45, tr: 3, mg: 18,
+    img: "https://images.unsplash.com/photo-1517256064527-09c73fc73e38?auto=format&fit=crop&w=500&q=80"
+  }
 ];
 
 function getLocalQuotes() {
@@ -91,12 +225,35 @@ function saveLocalQuotes(quotes) {
 
 function getLocalProducts() {
   try {
-    const p = localStorage.getItem(LOCAL_PRODUCTS_KEY);
-    if (!p) {
+    const raw = localStorage.getItem(LOCAL_PRODUCTS_KEY);
+    let items = raw ? JSON.parse(raw) : null;
+    if (!items || !items.length) {
       saveLocalProducts(DEFAULT_PRODUCTS);
       return DEFAULT_PRODUCTS;
     }
-    return JSON.parse(p);
+    // Enrichir avec les images des DEFAULT_PRODUCTS si absentes
+    let updated = false;
+    items = items.map(it => {
+      const def = DEFAULT_PRODUCTS.find(d => d.r === it.r);
+      if (def) {
+        if (!it.img && def.img) {
+          it.img = def.img;
+          updated = true;
+        }
+      }
+      return it;
+    });
+    // S'assurer que les nouveaux produits par défaut sont aussi présents
+    DEFAULT_PRODUCTS.forEach(dp => {
+      if (!items.some(it => it.r === dp.r)) {
+        items.push(dp);
+        updated = true;
+      }
+    });
+    if (updated) {
+      saveLocalProducts(items);
+    }
+    return items;
   } catch (e) {
     return DEFAULT_PRODUCTS;
   }
