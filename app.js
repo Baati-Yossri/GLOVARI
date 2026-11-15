@@ -432,17 +432,6 @@ R["/"] = () => {
             <button type="submit" class="btn btn-search-hero">Rechercher</button>
           </form>
 
-          <!-- Mots-clés rapides -->
-          <div class="hero-quick-tags">
-            <span class="quick-tag-label">🔥 Besoins fréquents :</span>
-            <button type="button" class="quick-tag-pill" onclick="qs='Papier A4'; location.hash='/produits';">Papier A4 80g</button>
-            <button type="button" class="quick-tag-pill" onclick="qs='Javel'; location.hash='/produits';">Eau de Javel 5L</button>
-            <button type="button" class="quick-tag-pill" onclick="qs='Essuie-mains'; location.hash='/produits';">Essuie-mains Z</button>
-            <button type="button" class="quick-tag-pill" onclick="qs='Savon'; location.hash='/produits';">Savon mains 5L</button>
-            <button type="button" class="quick-tag-pill" onclick="qs='Film'; location.hash='/produits';">Film étirable 300m</button>
-            <button type="button" class="quick-tag-pill" onclick="qs='Peinture'; location.hash='/produits';">Peinture pro</button>
-          </div>
-
           <!-- Barre de garanties -->
           <div class="hero-guarantees-bar">
             <div class="guarantee-item">
@@ -600,26 +589,6 @@ R["/"] = () => {
       </div>
     </section>
 
-    <!-- Bannière Express / WhatsApp -->
-    <section class="sec w" style="padding-bottom: 24px;">
-      <div class="express-banner">
-        <div class="express-banner-content">
-          <span class="express-badge">⚡ Gain de temps acheteur</span>
-          <h3>Vous avez déjà une liste ou un bon de commande préparé ?</h3>
-          <p>
-            Gagnez du temps : ne cherchez pas article par article. Transmettez-nous simplement votre fichier Excel, votre bon de commande ou une photo de votre inventaire par WhatsApp au <b>+216 92 941 212</b>. Notre équipe commerciale prépare votre devis optimisé immédiatement.
-          </p>
-          <div class="express-actions">
-            <a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/21692941212?text=Bonjour%20GLovari,%20voici%20ma%20liste%20de%20besoins%20pour%20un%20devis.">
-              <span>💬 Envoyer ma liste sur WhatsApp (+216 92 941 212)</span>
-            </a>
-            <a class="btn" style="background:rgba(255,255,255,0.12); color:#fff; border-color:rgba(255,255,255,0.3);" href="#/import">
-              <span>📁 Importer un fichier Excel / PDF</span>
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
   `;
 };
 
