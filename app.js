@@ -469,19 +469,26 @@ const HERO_STRIP_SETS = [
 let heroSlideIdx = 0;
 let heroSlideTimer = null;
 
-window.setHeroSlide = (idx) => {
+window.setHeroSlide = (idx, resetTimer = false) => {
   heroSlideIdx = (idx + HERO_STRIP_SETS.length) % HERO_STRIP_SETS.length;
-  const slides = document.querySelectorAll(".ej-strip-slide");
-  slides.forEach((el, i) => el.classList.toggle("active", i === heroSlideIdx));
+  const track = document.querySelector(".ej-strip-track");
+  if (track) {
+    const dirSign = document.documentElement.dir === "rtl" ? 1 : -1;
+    track.style.transform = `translateX(${dirSign * heroSlideIdx * 100}%)`;
+  }
+  if (resetTimer) startHeroCarousel();
 };
 
 function startHeroCarousel() {
   if (heroSlideTimer) clearInterval(heroSlideTimer);
   heroSlideTimer = setInterval(() => {
-    if (document.querySelector(".ej-strip-wrap")) {
-      window.setHeroSlide(heroSlideIdx + 1);
-    } else {
+    const wrap = document.querySelector(".ej-strip-wrap");
+    if (!wrap) {
       clearInterval(heroSlideTimer);
+      return;
+    }
+    if (!wrap.matches(":hover")) {
+      window.setHeroSlide(heroSlideIdx + 1);
     }
   }, 5500);
 }
@@ -491,26 +498,30 @@ R["/"] = () => {
   setTimeout(startHeroCarousel, 50);
 
   return `
-    <!-- 1. Carrousel Multi-Vignettes Verticales -->
+    <!-- 1. Carrousel Multi-Vignettes Verticales (Slide horizontal fluide) -->
     <section class="ej-strip-section">
       <div class="w">
         <div class="ej-strip-wrap">
-          ${HERO_STRIP_SETS.map((set, i) => `
-            <div class="ej-strip-slide ${i === heroSlideIdx ? 'active' : ''}">
-              ${set.map(card => `
-                <a class="ej-strip-card" href="${card.href}">
-                  <img src="${card.img}" alt="${card.title}" loading="${i === 0 ? 'eager' : 'lazy'}">
-                  <div class="ej-strip-overlay">
-                    <span class="ej-strip-tag">${card.tag}</span>
-                    <h2 class="ej-strip-title">${card.title}</h2>
-                  </div>
-                </a>
+          <div class="ej-strip-viewport">
+            <div class="ej-strip-track" style="transform: translateX(${(document.documentElement.dir === 'rtl' ? 1 : -1) * heroSlideIdx * 100}%);">
+              ${HERO_STRIP_SETS.map((set, i) => `
+                <div class="ej-strip-slide">
+                  ${set.map(card => `
+                    <a class="ej-strip-card" href="${card.href}">
+                      <img src="${card.img}" alt="${card.title}" loading="${i === 0 ? 'eager' : 'lazy'}">
+                      <div class="ej-strip-overlay">
+                        <span class="ej-strip-tag">${card.tag}</span>
+                        <h2 class="ej-strip-title">${card.title}</h2>
+                      </div>
+                    </a>
+                  `).join("")}
+                </div>
               `).join("")}
             </div>
-          `).join("")}
+          </div>
 
-          <button type="button" class="ej-strip-arrow prev" onclick="setHeroSlide(heroSlideIdx - 1)" aria-label="Précédent">‹</button>
-          <button type="button" class="ej-strip-arrow next" onclick="setHeroSlide(heroSlideIdx + 1)" aria-label="Suivant">›</button>
+          <button type="button" class="ej-strip-arrow prev" onclick="setHeroSlide(heroSlideIdx - 1, true)" aria-label="Précédent">‹</button>
+          <button type="button" class="ej-strip-arrow next" onclick="setHeroSlide(heroSlideIdx + 1, true)" aria-label="Suivant">›</button>
         </div>
       </div>
     </section>
