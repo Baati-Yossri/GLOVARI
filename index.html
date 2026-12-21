@@ -21,8 +21,30 @@
 
 <body>
 
-  <!-- En-tête principal -->
+  <!-- En-tête principal (2 niveaux clairs et aérés, sans défilement horizontal) -->
   <header>
+    <div class="hdr-top">
+      <div class="w hdr-top-inner">
+        <div class="hdr-top-left">
+          <span>📍 Tunis, Tunisie — Livraison 24 gouvernorats</span>
+          <span class="hdr-sep">|</span>
+          <a href="tel:+21692941212">📞 +216 92 941 212</a>
+          <span class="hdr-sep">|</span>
+          <a href="mailto:glovari.distribution@gmail.com">✉ glovari.distribution@gmail.com</a>
+        </div>
+        <div class="hdr-top-right">
+          <a href="#/suivi" class="hdr-top-link">Suivi de devis</a>
+          <span class="hdr-sep">|</span>
+          <a href="https://wa.me/21692941212" target="_blank" rel="noopener" class="hdr-top-wa">💬 WhatsApp B2B</a>
+          <select id="lang" class="lang-select" aria-label="Choix de la langue">
+            <option value="fr">FR</option>
+            <option value="en">EN</option>
+            <option value="ar">AR</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
     <div class="w bar">
       <a href="#/" class="logo" aria-label="Accueil GLovari X Distribution">
         <img src="logo.png" alt="GLovari Logo" onerror="this.outerHTML='<span class=\'lg\'>X</span>'">
@@ -32,17 +54,10 @@
       <nav id="nav" aria-label="Navigation principale"></nav>
 
       <div class="hdr-actions">
-        <a href="https://wa.me/21692941212" target="_blank" rel="noopener" class="hdr-wa-pill"
-          title="WhatsApp B2B Direct">
-          <span class="pulse-dot"></span>
-          <span>+216 92 941 212</span>
-        </a>
-
-        <select id="lang" class="lang-select" aria-label="Choix de la langue">
-          <option value="fr">FR</option>
-          <option value="en">EN</option>
-          <option value="ar">AR</option>
-        </select>
+        <form class="hdr-mini-search" onsubmit="event.preventDefault(); const q=this.q.value.trim(); if(q){ qs=q; location.hash='/produits'; }">
+          <input name="q" placeholder="Rechercher un produit…" aria-label="Rechercher un produit">
+          <button type="submit" aria-label="Rechercher">🔎</button>
+        </form>
 
         <a class="btn p s btn-header-quote" href="#/demande" id="b2">
           <span>📋 Mon devis</span>
@@ -82,43 +97,44 @@
   <!-- Notification Toast -->
   <div id="toast" role="status" aria-live="polite"></div>
 
-  <!-- Pied de page -->
+  <!-- Pied de page (Style commercial 3 colonnes) -->
   <footer>
     <div class="w">
-      <div
-        style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:24px; margin-bottom:28px;">
-        <div style="max-width: 480px;">
-          <div style="font-size: 18px; font-weight: 800; color:#FFFFFF; margin-bottom: 6px;">GLovari <span
-              style="color:var(--or);">X</span> Distribution</div>
-          <p style="color:#94A3B8; font-size: 13.5px; line-height: 1.6; margin: 0;">
-            Centrale d'achat et approvisionnement multi-catégories pour les professionnels en Tunisie. Un interlocuteur
-            unique, un devis groupé aux tarifs usines négociés, et une livraison directe sur site.
+      <div class="ft-grid">
+        <div>
+          <h3 class="ft-heading">GLovari X Distribution</h3>
+          <p class="ft-desc">
+            Centrale d'achat et distributeur B2B multi-catégories en Tunisie : hygiène, nettoyage, fournitures de bureau, cuisine, hôtellerie et quincaillerie pour les entreprises.
           </p>
         </div>
-        <div style="display:flex; flex-direction:column; gap:6px;">
-          <b style="color:#FFFFFF; font-size:14px;">Assistance directe & Commandes</b>
-          <span style="color:#CBD5E1; font-size:13px;">📞 +216 92 941 212</span>
-          <span style="color:#CBD5E1; font-size:13px;">✉ glovari.distribution@gmail.com</span>
-          <a target="_blank" rel="noopener" href="https://wa.me/21692941212"
-            style="color:var(--or); font-weight:700; font-size:13.5px; margin-top:2px;">
-            💬 Support WhatsApp B2B en direct →
-          </a>
+
+        <div>
+          <h3 class="ft-heading">LIENS RAPIDES</h3>
+          <div class="ft-links">
+            <a href="#/produits">Catalogue produits</a>
+            <a href="#/solutions">Solutions par secteur</a>
+            <a href="#/import">Importer une liste</a>
+            <a href="#/suivi">Suivre un devis</a>
+            <a href="#/apropos">À propos</a>
+            <a href="#/admin">Espace Admin</a>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="ft-heading">INFORMATIONS DE CONTACT</h3>
+          <div class="ft-contact">
+            <span>✉ <a href="mailto:glovari.distribution@gmail.com">glovari.distribution@gmail.com</a></span>
+            <span>📞 <a href="tel:+21692941212">+216 92 941 212</a></span>
+            <span>📍 <b>Siège :</b> 12 Rue de l'Industrie, Tunis, Tunisie</span>
+            <a target="_blank" rel="noopener" href="https://wa.me/21692941212" class="ft-wa-link">
+              💬 Support WhatsApp B2B →
+            </a>
+          </div>
         </div>
       </div>
 
-      <div
-        style="padding-top:20px; border-top:1px solid #1E293B; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px;">
-        <div style="display:flex; gap:16px; flex-wrap:wrap;">
-          <a href="#/apropos">À propos</a>
-          <a href="#/produits">Catalogue</a>
-          <a href="#/solutions">Solutions Secteurs</a>
-          <a href="#/demande">Demande de devis</a>
-          <a href="#/suivi">Suivi en direct</a>
-          <a href="#/admin">Espace Admin</a>
-        </div>
-        <div style="color:#64748B; font-size:12.5px;">
-          © 2026 GLovari X Distribution — Tunis, Tunisie. Tous droits réservés.
-        </div>
+      <div class="ft-bottom">
+        <span>© 2026 GLovari X Distribution — Tunis, Tunisie. Tous droits réservés.</span>
       </div>
     </div>
   </footer>

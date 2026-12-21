@@ -136,6 +136,54 @@ const CAT_META = {
   }
 };
 
+// --- Icônes vectorielles sur-mesure par famille (Style Ejem) ---
+const CAT_ICONS = {
+  nett: `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M22 14h16l-2 6H24l-2-6Z" fill="#16A34A"/>
+    <path d="M27 10h12v4H27v-4Z" fill="#212529"/>
+    <path d="M39 11h7l2 4-3 2-6-3v-3Z" fill="#16A34A"/>
+    <rect x="21" y="22" width="18" height="30" rx="6" fill="#DCFCE7" stroke="#212529" stroke-width="2.2"/>
+    <rect x="25" y="30" width="10" height="12" rx="2" fill="#22C55E"/>
+    <circle cx="48" cy="36" r="3" fill="#22C55E"/>
+    <circle cx="52" cy="44" r="2" fill="#86EFAC"/>
+    <circle cx="45" cy="48" r="2.5" fill="#16A34A"/>
+  </svg>`,
+  hyg: `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <ellipse cx="32" cy="18" rx="16" ry="6" fill="#FFFFFF" stroke="#212529" stroke-width="2.2"/>
+    <ellipse cx="32" cy="18" rx="5" ry="2" fill="#E5E7EB" stroke="#212529" stroke-width="1.6"/>
+    <path d="M16 18v26c0 3.3 7.2 6 16 6s16-2.7 16-6V18" fill="#F0FDF4" stroke="#212529" stroke-width="2.2"/>
+    <path d="M48 26h5v24c0 2-2 3-5 3" stroke="#212529" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M22 31h20M22 38h14" stroke="#22C55E" stroke-width="2.4" stroke-linecap="round"/>
+  </svg>`,
+  bur: `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <rect x="14" y="14" width="28" height="36" rx="3" fill="#FFFFFF" stroke="#212529" stroke-width="2.2"/>
+    <rect x="19" y="10" width="28" height="36" rx="3" fill="#DCFCE7" stroke="#212529" stroke-width="2.2"/>
+    <path d="M25 20h16M25 27h16M25 34h10" stroke="#16A34A" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M45 48l7-14 4 2-7 14-5 2 1-4Z" fill="#22C55E" stroke="#212529" stroke-width="1.8" stroke-linejoin="round"/>
+  </svg>`,
+  cui: `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M16 26h32l-4 22H20l-4-22Z" fill="#DCFCE7" stroke="#212529" stroke-width="2.2" stroke-linejoin="round"/>
+    <path d="M13 26l5-10h28l5 10" fill="#FFFFFF" stroke="#212529" stroke-width="2.2" stroke-linejoin="round"/>
+    <path d="M26 16v10M38 16v10" stroke="#16A34A" stroke-width="2.2"/>
+    <rect x="24" y="34" width="16" height="8" rx="2" fill="#22C55E"/>
+  </svg>`,
+  hot: `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <rect x="14" y="24" width="14" height="26" rx="4" fill="#DCFCE7" stroke="#212529" stroke-width="2.2"/>
+    <rect x="18" y="17" width="6" height="7" rx="1.5" fill="#16A34A" stroke="#212529" stroke-width="1.8"/>
+    <rect x="33" y="28" width="16" height="22" rx="4" fill="#FFFFFF" stroke="#212529" stroke-width="2.2"/>
+    <path d="M41 20v8M37 20h8" stroke="#212529" stroke-width="2.2" stroke-linecap="round"/>
+    <circle cx="41" cy="39" r="4" fill="#22C55E"/>
+    <rect x="18" y="33" width="6" height="10" rx="1.5" fill="#22C55E"/>
+  </svg>`,
+  que: `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M14 26h28l-3 24H17l-3-24Z" fill="#DCFCE7" stroke="#212529" stroke-width="2.2" stroke-linejoin="round"/>
+    <path d="M12 24h32" stroke="#212529" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M21 24c0-5 14-5 14 0" stroke="#16A34A" stroke-width="2.2"/>
+    <rect x="34" y="12" width="18" height="9" rx="3" fill="#22C55E" stroke="#212529" stroke-width="2"/>
+    <path d="M43 21v7l-5 4v6" stroke="#212529" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>`
+};
+
 const SEC_IMAGES = {
   hotel: "https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=500&q=80",
   resto: "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=500&q=80",
@@ -400,133 +448,130 @@ function stp(a, cur) {
 // ==========================================================================
 const R = {};
 
-/* --- Page d'Accueil Moderne, Visuelle & Intuitive --- */
+/* --- Carrousel Multi-Vignettes Verticales (Style Ejem Section 7) --- */
+const HERO_STRIP_SETS = [
+  [
+    { tag: "Nettoyage Pro", title: "Détergents & Désinfectants", href: "#/produits/nett", img: "https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=600&q=80" },
+    { tag: "Hygiène Sanitaire", title: "Papier Jumbo & Savons", href: "#/produits/hyg", img: "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=600&q=80" },
+    { tag: "Cuisine & CHR", title: "Emballages & Films Pro", href: "#/produits/cui", img: "https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=600&q=80" },
+    { tag: "Bureautique", title: "Papeterie & Papier A4", href: "#/produits/bur", img: "https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=600&q=80" },
+    { tag: "Hôtellerie", title: "Kits d'Accueil & Prestige", href: "#/produits/hot", img: "https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=600&q=80" }
+  ],
+  [
+    { tag: "Quincaillerie", title: "Peintures & Rénovation", href: "#/produits/que", img: "https://images.unsplash.com/photo-1589939705384-5185137a7f0f?auto=format&fit=crop&w=600&q=80" },
+    { tag: "Logistique B2B", title: "Stock Permanent Tunis", href: "#/produits", img: "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=600&q=80" },
+    { tag: "Restauration", title: "Gobelets & Vaisselle", href: "#/secteur/resto", img: "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=600&q=80" },
+    { tag: "Cliniques & Santé", title: "Normes Virucides EN", href: "#/secteur/clinique", img: "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=600&q=80" },
+    { tag: "Sourcing Express", title: "Devis Groupé sous 2h", href: "#/demande", img: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=600&q=80" }
+  ]
+];
+
+let heroSlideIdx = 0;
+let heroSlideTimer = null;
+
+window.setHeroSlide = (idx) => {
+  heroSlideIdx = (idx + HERO_STRIP_SETS.length) % HERO_STRIP_SETS.length;
+  const slides = document.querySelectorAll(".ej-strip-slide");
+  slides.forEach((el, i) => el.classList.toggle("active", i === heroSlideIdx));
+};
+
+function startHeroCarousel() {
+  if (heroSlideTimer) clearInterval(heroSlideTimer);
+  heroSlideTimer = setInterval(() => {
+    if (document.querySelector(".ej-strip-wrap")) {
+      window.setHeroSlide(heroSlideIdx + 1);
+    } else {
+      clearInterval(heroSlideTimer);
+    }
+  }, 5500);
+}
+
+/* --- Page d'Accueil (Très proche de ejem-emballages.tn) --- */
 R["/"] = () => {
-  const t = tr();
+  setTimeout(startHeroCarousel, 50);
 
   return `
-    <!-- Hero Section Minimaliste, Aérée & Intuitive -->
-    <section class="hero">
+    <!-- 1. Carrousel Multi-Vignettes Verticales -->
+    <section class="ej-strip-section">
       <div class="w">
-        <div class="hero-content-minimal">
-          
-          <div class="hero-trust-badge">
-            <span class="hero-trust-dot"></span>
-            <span>Centrale d'achat & Approvisionnement B2B · Tunisie</span>
-          </div>
-          
-          <h1 class="hero-main-title">
-            Tous vos achats professionnels.<br>
-            <span class="hero-accent-text">Un interlocuteur unique, un devis groupé aux meilleurs prix.</span>
-          </h1>
-          
-          <p class="hero-lead">
-            Hygiène, nettoyage, bureautique, cuisine, hôtellerie et quincaillerie :
-            centralisez vos commandes auprès de GLovari X Distribution pour obtenir des <b>tarifs de gros directs fabricants</b> et une livraison groupée partout en Tunisie.
-          </p>
+        <div class="ej-strip-wrap">
+          ${HERO_STRIP_SETS.map((set, i) => `
+            <div class="ej-strip-slide ${i === heroSlideIdx ? 'active' : ''}">
+              ${set.map(card => `
+                <a class="ej-strip-card" href="${card.href}">
+                  <img src="${card.img}" alt="${card.title}" loading="${i === 0 ? 'eager' : 'lazy'}">
+                  <div class="ej-strip-overlay">
+                    <span class="ej-strip-tag">${card.tag}</span>
+                    <h2 class="ej-strip-title">${card.title}</h2>
+                  </div>
+                </a>
+              `).join("")}
+            </div>
+          `).join("")}
 
-          <!-- Barre de recherche centrale immédiate -->
-          <form class="hero-search-wrapper" onsubmit="event.preventDefault(); const q = this.q.value.trim(); if(q) { qs = q; location.hash = '/produits'; }">
-            <span class="hero-search-icon">🔎</span>
-            <input name="q" placeholder="Rechercher par besoin : papier A4, javel 5L, essuie-mains, savon, peinture..." autocomplete="off">
-            <button type="submit" class="btn btn-search-hero">Rechercher</button>
-          </form>
-
-          <!-- Barre de garanties -->
-          <div class="hero-guarantees-bar">
-            <div class="guarantee-item">
-              <span class="guarantee-check">✓</span>
-              <span>1 Seul devis groupé</span>
-            </div>
-            <div class="guarantee-sep">·</div>
-            <div class="guarantee-item">
-              <span class="guarantee-check">✓</span>
-              <span>Tarifs de gros négociés</span>
-            </div>
-            <div class="guarantee-sep">·</div>
-            <div class="guarantee-item">
-              <span class="guarantee-check">✓</span>
-              <span>Devis sous 2h ouvrées</span>
-            </div>
-            <div class="guarantee-sep">·</div>
-            <div class="guarantee-item">
-              <span class="guarantee-check">✓</span>
-              <span>Livraison sur 24 gouvernorats</span>
-            </div>
-          </div>
-
+          <button type="button" class="ej-strip-arrow prev" onclick="setHeroSlide(heroSlideIdx - 1)" aria-label="Précédent">‹</button>
+          <button type="button" class="ej-strip-arrow next" onclick="setHeroSlide(heroSlideIdx + 1)" aria-label="Suivant">›</button>
         </div>
       </div>
     </section>
 
-    <!-- Ruban des 4 Piliers B2B (Value Proposition) -->
-    <div class="w">
-      <div class="value-ribbon">
-        <div class="val-card">
-          <div class="val-icon-wrap">🏢</div>
-          <h3 class="val-title">1 Seul Interlocuteur</h3>
-          <p class="val-desc">Fini la gestion de 10 fournisseurs différents. Un conseiller dédié gère l'intégralité de vos commandes et livraisons.</p>
-        </div>
-        <div class="val-card">
-          <div class="val-icon-wrap">💰</div>
-          <h3 class="val-title">Tarifs Direct Fabricants</h3>
-          <p class="val-desc">Nous négocions des volumes groupés auprès des usines pour faire baisser vos coûts annuels de 15% à 25%.</p>
-        </div>
-        <div class="val-card">
-          <div class="val-icon-wrap">🚚</div>
-          <h3 class="val-title">Livraison Groupée sur Site</h3>
-          <p class="val-desc">Expédition rapide sous 24 à 48h sur toute la Tunisie avec suivi en temps réel de votre commande.</p>
-        </div>
-        <div class="val-card">
-          <div class="val-icon-wrap">📑</div>
-          <h3 class="val-title">Facture B2B Centralisée</h3>
-          <p class="val-desc">Une facture globale unique conforme avec TVA légale et facilités de paiement adaptées aux sociétés.</p>
-        </div>
-      </div>
-    </div>
+    <!-- 2. Titre Centré + 6 Cercles Catégories (Exactement comme Ejem) -->
+    <section class="ej-cats-section w">
+      <h1 class="ej-main-h1">Importateur et distributeur B2B multi-catégories en Tunisie</h1>
 
-    <!-- Section des 6 Univers Produits (Photos & Couleurs) -->
-    <section class="sec w">
-      <div class="sec-header">
-        <div>
-          <h2>Nos 6 Univers d'Approvisionnement</h2>
-          <p class="sub">Cliquez sur une catégorie pour parcourir les références disponibles immédiatement ou sur commande.</p>
-        </div>
-        <a class="btn s" href="#/produits">Voir tout le catalogue →</a>
-      </div>
-
-      <div class="cat-grid-visual">
+      <div class="ej-cat-row">
         ${CATS.map(c => {
           const meta = CAT_META[c[0]] || {};
           return `
-            <a class="cat-card-visual" href="#/produits/${c[0]}" onclick="qs=''">
-              <img class="cat-card-bg" src="${meta.img || ''}" alt="${c[2]}" loading="lazy">
-              <div class="cat-card-overlay" style="background: ${meta.gradient || 'rgba(11,25,44,0.88)'};"></div>
-              <div class="cat-card-content">
-                <div class="cat-card-header">
-                  <div class="cat-card-icon">${c[1]}</div>
-                  <div class="cat-card-arrow">→</div>
-                </div>
-                <h3 class="cat-card-title">${c[2]}</h3>
-                <p class="cat-card-desc">${meta.desc || c[3]}</p>
-                <div class="cat-card-tags">
-                  ${(meta.tags || []).slice(0, 3).map(tg => `<span class="cat-card-tag-item">${tg}</span>`).join("")}
-                </div>
+            <a class="ej-cat-item" href="#/produits/${c[0]}" onclick="qs=''">
+              <div class="ej-cat-circle">
+                ${CAT_ICONS[c[0]] || `<img src="${meta.img || ''}" alt="${c[2]}" loading="lazy">`}
               </div>
+              <h3 class="ej-cat-title">${c[2]}</h3>
+              <p class="ej-cat-sub">${meta.tagline || c[3]}</p>
             </a>
           `;
         }).join("")}
       </div>
     </section>
 
-    <!-- Produits Phares & Best-Sellers (Ajout Direct au Panier) -->
+    <!-- 3. Grille Bento / Masonry Stats & Ambition (Couleurs & Proportions Ejem) -->
+    <section class="ej-bento-section w">
+      <div class="ej-bento-grid">
+        <div class="ej-bento-card ej-bento-slate ej-bento-ambition">
+          <h3 style="margin:0 0 8px; font-size:20px; color:var(--tx-dark);"><em>Notre ambition</em></h3>
+          <p class="ej-stat-label"><em>faire de l’exigence un standard, et de l’excellence une habitude.</em></p>
+        </div>
+
+        <div class="ej-bento-card ej-bento-gray ej-bento-stat1">
+          <div class="ej-stat-big">98%</div>
+          <p class="ej-stat-label">des livraisons respectent la date annoncée</p>
+        </div>
+
+        <div class="ej-bento-photo ej-bento-img1">
+          <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=900&q=80" alt="Entrepôt logistique GLovari" loading="lazy">
+        </div>
+
+        <div class="ej-bento-card ej-bento-green ej-bento-zero">
+          <div class="ej-stat-big" style="font-size:32px; letter-spacing:0.5px;">ZERO</div>
+          <p class="ej-stat-label">compromis sur la qualité et l'hygiène</p>
+        </div>
+
+        <div class="ej-bento-card ej-bento-dark ej-bento-stock">
+          <div class="ej-stat-big">+500</div>
+          <p class="ej-stat-label">Références en <b>STOCK</b></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Produits Phares & Best-Sellers -->
     <section class="sec w" style="padding-top:10px;">
       <div class="sec-header">
         <div>
-          <h2>Produits Phares & Best-Sellers B2B</h2>
-          <p class="sub">Les consommables les plus demandés par nos clients professionnels. Ajoutez-les directement à votre devis.</p>
+          <h2><span class="ej-underline-title">Produits Phares</span></h2>
+          <p class="sub">Sélection de consommables professionnels disponibles sur devis groupé.</p>
         </div>
-        <a class="btn s" href="#/produits">Explorer tous les produits →</a>
+        <a class="btn s" href="#/produits">Tout le catalogue →</a>
       </div>
 
       <div class="g">
@@ -534,47 +579,43 @@ R["/"] = () => {
       </div>
     </section>
 
-    <!-- Section Comment ça Marche ? (3 Étapes Intuitives) -->
-    <section class="sec w">
-      <div class="sec-header">
-        <div>
-          <h2>Comment fonctionne GLovari X Distribution ?</h2>
-          <p class="sub">Un processus d'achat B2B simplifié, clair et transparent en 3 étapes sans friction.</p>
-        </div>
-      </div>
-
-      <div class="steps-grid">
-        <div class="step-card">
-          <div class="step-number">01</div>
-          <h3 class="step-title">Sélectionnez vos besoins</h3>
-          <p class="step-desc">Constituez votre panier sur le catalogue ou importez directement votre fichier Excel / bon de commande habituel.</p>
+    <!-- 5. Masonry 3 Blocs : Sourcing, Liste & Express (Exactement comme Ejem Sec 10) -->
+    <section class="ej-masonry2-section w">
+      <div class="ej-masonry2-grid">
+        <div class="ej-m2-photo">
+          <img src="https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=800&q=80" alt="Import de liste d'achat B2B" loading="lazy">
         </div>
 
-        <div class="step-card">
-          <div class="step-number">02</div>
-          <h3 class="step-title">Devis groupé en 2 heures</h3>
-          <p class="step-desc">Notre équipe sourcing négocie vos volumes d'achat auprès des usines partenaires et vous envoie votre proposition chiffrée.</p>
+        <div class="ej-m2-card ej-m2-light">
+          <span style="font-size:17px; font-weight:800; color:var(--pr); margin-bottom:6px;">Centralisez vos achats</span>
+          <strong style="font-size:14px; color:var(--tx-dark); margin-bottom:10px;">À PARTIR DE 1 DEMANDE</strong>
+          <p style="font-size:13px; color:var(--mu); margin:0 0 18px; line-height:1.5;">
+            Importez votre fichier Excel, PDF ou photo de bon de commande pour obtenir un devis groupé négocié.
+          </p>
+          <div>
+            <a class="btn p s" href="#/import">Importer ma liste</a>
+          </div>
         </div>
 
-        <div class="step-card">
-          <div class="step-number">03</div>
-          <h3 class="step-title">Livraison unique & Facturation</h3>
-          <p class="step-desc">Réceptionnez l'ensemble de votre commande sur votre site dans un seul arrivage, avec une facture unique et traçable.</p>
+        <div class="ej-m2-card ej-m2-dark">
+          <span style="font-size:17px; font-weight:800; color:#86EFAC; margin-bottom:6px;">Soyez rapide</span>
+          <strong style="font-size:14px; color:#FFFFFF; margin-bottom:10px;">DEVIS CHIFFRÉ SOUS 2H</strong>
+          <p style="font-size:13px; color:#D1D5DB; margin:0 0 18px; line-height:1.5;">
+            Un conseiller dédié négocie vos tarifs directs usines et assure votre suivi sur WhatsApp au <b>+216 92 941 212</b>.
+          </p>
+          <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
+            <a class="btn p s" href="#/demande">Mon devis</a>
+            <a class="btn wa s" target="_blank" rel="noopener" href="https://wa.me/21692941212">💬 WhatsApp</a>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Solutions par Métier & Secteur d'activité -->
-    <section class="sec w">
-      <div class="sec-header">
-        <div>
-          <h2>Solutions par Métier</h2>
-          <p class="sub">Des paniers optimisés et des recommandations sur-mesure pour votre secteur d'activité.</p>
-        </div>
-        <a class="btn s" href="#/solutions">Tous les secteurs →</a>
-      </div>
+    <!-- 6. Nos Secteurs Clients (Style Nos Clients Ejem) -->
+    <section class="sec w" style="padding-top:10px; text-align:center;">
+      <h2 style="margin-bottom:24px;"><span class="ej-underline-title">Nos secteurs clients</span></h2>
 
-      <div class="sec-grid-visual">
+      <div class="sec-grid-visual" style="text-align:left;">
         ${SEC.slice(0, 5).map(s => `
           <a class="sec-card-visual" href="#/secteur/${s[0]}">
             <div class="sec-img-wrap">
@@ -582,13 +623,12 @@ R["/"] = () => {
             </div>
             <div class="sec-card-body">
               <div class="sec-card-title">${s[1]} ${s[2]}</div>
-              <span class="sec-card-link">Découvrir le pack métier →</span>
+              <span class="sec-card-link">Voir les produits →</span>
             </div>
           </a>
         `).join("")}
       </div>
     </section>
-
   `;
 };
 
@@ -1362,6 +1402,27 @@ function nv() {
   if (navEl) {
     navEl.innerHTML = t.nav.map(item => {
       const active = currentHash.startsWith("#" + item.h);
+      if (item.h === "/produits") {
+        return `
+          <div class="nav-dropdown">
+            <a href="#${item.h}" class="${active ? 'active' : ''}">${item.l} ▾</a>
+            <div class="nav-mega">
+              ${CATS.map(c => {
+                const meta = CAT_META[c[0]] || {};
+                return `
+                  <a class="nav-mega-item" href="#/produits/${c[0]}" onclick="qs=''">
+                    <div class="nav-mega-icon">${CAT_ICONS[c[0]] || ''}</div>
+                    <div>
+                      <span class="nav-mega-title">${c[2]}</span>
+                      <span class="nav-mega-sub">${meta.tagline || ''}</span>
+                    </div>
+                  </a>
+                `;
+              }).join("")}
+            </div>
+          </div>
+        `;
+      }
       return `<a href="#${item.h}" class="${active ? 'active' : ''}">${item.l}</a>`;
     }).join("");
   }
