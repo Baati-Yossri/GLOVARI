@@ -647,37 +647,52 @@ R["/produits"] = (a) => {
 
   return `
     <section class="sec w">
-      <h2>Catalogue professionnel</h2>
-      <p class="sub">Cherchez un besoin, pas une marque. Prix négociés sur mesure et livraison en gros volume.</p>
-      
-      <form class="sr" style="margin: 0 0 16px; max-width: none;" onsubmit="event.preventDefault(); qs = this.q.value; go()">
+      <div class="catalog-heading">
+        <h2>Catalogue professionnel</h2>
+      </div>
+
+      <div class="catalog-family-nav">
+        <span class="catalog-filter-label">Choisir une gamme</span>
+        <div class="cr catalog-categories" aria-label="Gammes de produits">
+          ${ch("Tout le catalogue", !f, "qs=''; location.hash='/produits'")}
+          ${CATS.map(c => ch(c[1] + " " + c[2], f === c[0], `qs=''; location.hash='/produits/${c[0]}'`)).join("")}
+        </div>
+      </div>
+
+      <form class="sr catalog-search" onsubmit="event.preventDefault(); qs = this.q.value; go()">
         <input name="q" value="${qs}" placeholder="Rechercher : papier toilette, gobelet, emballage, javel…">
         <button class="btn p">🔎 Rechercher</button>
       </form>
 
-      <div class="cr">
-        ${ch("Tout le catalogue", !f, "qs=''; location.hash='/produits'")}
-        ${CATS.map(c => ch(c[1] + " " + c[2], f === c[0], `qs=''; location.hash='/produits/${c[0]}'`)).join("")}
-      </div>
-
-      ${f ? `
-        <div class="cr">
-          <span class="mu s13">Sous-familles :</span>
-          ${(SUBS[f] || []).map(x => ch(x, qs === x, `qs = (qs === '${x}') ? '' : '${x}'; go()`)).join("")}
+      <details class="catalog-more-filters" ${(flt.av || flt.un || (f && (SUBS[f] || []).includes(qs))) ? "open" : ""}>
+        <summary>Filtres supplémentaires</summary>
+        <div class="catalog-filter-groups">
+          ${f ? `
+            <div class="catalog-filter-group">
+              <span class="catalog-filter-label">Sous-familles</span>
+              <div class="cr">
+                ${(SUBS[f] || []).map(x => ch(x, qs === x, `qs = (qs === '${x}') ? '' : '${x}'; go()`)).join("")}
+              </div>
+            </div>
+          ` : ""}
+          <div class="catalog-filter-group">
+            <span class="catalog-filter-label">Disponibilité</span>
+            <div class="cr">
+              ${ch("Tous", !flt.av, "flt.av=''; go()")}
+              ${ch("En stock", flt.av === "s", "flt.av='s'; go()")}
+              ${ch("Sur commande", flt.av === "c", "flt.av='c'; go()")}
+            </div>
+          </div>
+          <div class="catalog-filter-group">
+            <span class="catalog-filter-label">Conditionnement</span>
+            <div class="cr">
+              ${ch("Tous", !flt.un, "flt.un=''; go()")}
+              ${ch("Carton", flt.un === "carton", "flt.un = (flt.un==='carton') ? '' : 'carton'; go()")}
+              ${ch("Unité / Bidon", flt.un === "unité", "flt.un = (flt.un==='unité') ? '' : 'unité'; go()")}
+            </div>
+          </div>
         </div>
-      ` : ""}
-
-      <div class="cr">
-        <span class="mu s13">Filtres de stock :</span>
-        ${ch("Tous", !flt.av, "flt.av=''; go()")}
-        ${ch("En stock", flt.av === "s", "flt.av='s'; go()")}
-        ${ch("Sur commande", flt.av === "c", "flt.av='c'; go()")}
-        <span class="mu s13">·</span>
-        <span class="mu s13">Conditionnement :</span>
-        ${ch("Tous", !flt.un, "flt.un=''; go()")}
-        ${ch("Carton", flt.un === "carton", "flt.un = (flt.un==='carton') ? '' : 'carton'; go()")}
-        ${ch("Unité / Bidon", flt.un === "unité", "flt.un = (flt.un==='unité') ? '' : 'unité'; go()")}
-      </div>
+      </details>
 
       <div style="display:flex; justify-content:space-between; align-items:center; margin: 16px 0 10px;">
         <p class="mu s13"><b>${l.length}</b> produit(s) trouvé(s)</p>
@@ -1440,16 +1455,6 @@ function nv() {
   }
 
   updPill();
-}
-
-const langSelect = $("#lang");
-if (langSelect) {
-  langSelect.onchange = (e) => {
-    L = e.target.value;
-    document.documentElement.dir = (L === "ar") ? "rtl" : "ltr";
-    document.documentElement.lang = L;
-    go();
-  };
 }
 
 window.addEventListener("hashchange", go);

@@ -143,17 +143,6 @@ header {
 
 .hdr-sep { color: #CED4DA; }
 
-.lang-select {
-  border-radius: 5px;
-  padding: 2px 7px;
-  font-size: 11.5px;
-  font-weight: 700;
-  border: 1px solid #CED4DA;
-  background: #FFFFFF;
-  color: var(--tx-dark);
-  cursor: pointer;
-}
-
 .bar {
   display: flex;
   align-items: center;
@@ -604,7 +593,7 @@ nav > a.active::after,
 
 .ej-cat-row {
   display: grid;
-  grid-template-columns: repeat(6, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 16px;
 }
 
@@ -995,6 +984,73 @@ nav > a.active::after,
 .cr::-webkit-scrollbar { display: none; }
 .cr .btn { white-space: nowrap; }
 
+.catalog-heading { margin-bottom: 22px; }
+.catalog-heading .sub { margin-bottom: 0; }
+.catalog-family-nav {
+  padding: 11px 14px 2px;
+  margin: 0 0 14px;
+  border: 1px solid var(--bd);
+  border-radius: 10px;
+  background: var(--surface);
+}
+.catalog-search {
+  margin: 0 0 18px;
+  max-width: none;
+  padding: 5px;
+  border-radius: 10px;
+  box-shadow: none;
+}
+.catalog-search input { padding: 11px 14px; }
+.catalog-categories {
+  flex-wrap: wrap;
+  overflow: visible;
+  padding: 4px 0 8px;
+  margin: 0;
+  border: 0;
+}
+.catalog-categories .btn { border-radius: 999px; }
+.catalog-subfamilies {
+  padding: 14px 16px 8px;
+  margin-bottom: 12px;
+  border: 1px solid var(--bd);
+  border-radius: 10px;
+  background: var(--surface);
+}
+.catalog-filter-label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--mu);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .02em;
+}
+.catalog-subfamilies .cr,
+.catalog-filter-group .cr {
+  flex-wrap: wrap;
+  overflow: visible;
+  padding-bottom: 6px;
+}
+.catalog-more-filters {
+  margin: 0 0 16px;
+  border-bottom: 1px solid var(--bd);
+}
+.catalog-more-filters summary {
+  width: fit-content;
+  padding: 4px 0 12px;
+  color: var(--pr);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.catalog-filter-groups {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 28px;
+  padding: 0 0 8px;
+}
+.catalog-filter-group .catalog-filter-label { margin-bottom: 0; }
+.catalog-filter-group .cr { margin: 0; }
+
 .sr {
   display: flex;
   background: #ffffff;
@@ -1015,6 +1071,14 @@ nav > a.active::after,
   color: var(--tx-dark);
   font-size: 15px;
 }
+
+.sr.catalog-search {
+  margin: 0 0 18px;
+  max-width: none;
+  border-radius: 10px;
+  box-shadow: none;
+}
+.sr.catalog-search input { padding: 11px 14px; }
 
 .sc { overflow-x: auto; }
 table { width: 100%; border-collapse: collapse; font-size: 14px; }
