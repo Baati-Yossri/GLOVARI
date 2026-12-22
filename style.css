@@ -450,7 +450,7 @@ nav > a.active::after,
    ========================================================================== */
 
 .ej-strip-section {
-  padding: 16px 0 10px;
+  padding: 0 0 10px;
   background: #FFFFFF;
 }
 
@@ -460,7 +460,8 @@ nav > a.active::after,
 
 .ej-strip-viewport {
   overflow: hidden;
-  border-radius: 10px;
+  border-radius: 0;
+  width: 100%;
 }
 
 .ej-strip-track {
@@ -473,17 +474,17 @@ nav > a.active::after,
   flex: 0 0 100%;
   width: 100%;
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 12px;
+  grid-template-columns: 1fr;
+  gap: 0;
 }
 
 .ej-strip-card {
   position: relative;
-  height: 350px;
-  border-radius: 10px;
+  height: clamp(430px, 62vw, 620px);
+  max-height: 620px;
+  border-radius: 0;
   overflow: hidden;
   display: block;
-  box-shadow: var(--sh-sm);
 }
 
 .ej-strip-card img {
@@ -501,27 +502,29 @@ nav > a.active::after,
 .ej-strip-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, transparent 45%, rgba(0, 0, 0, 0.72) 100%);
+  background: linear-gradient(90deg, rgba(7, 23, 35, 0.82) 0%, rgba(7, 23, 35, 0.48) 42%, transparent 72%);
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
-  padding: 18px 14px;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 48px clamp(24px, 8vw, 120px);
   color: #FFFFFF;
 }
 
 .ej-strip-tag {
-  font-size: 10.5px;
+  font-size: 13px;
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.7px;
   color: #86EFAC;
-  margin-bottom: 4px;
+  margin-bottom: 10px;
 }
 
 .ej-strip-title {
-  font-size: 15px;
+  max-width: 520px;
+  font-size: clamp(34px, 5vw, 68px);
   font-weight: 800;
-  line-height: 1.25;
+  line-height: 1.05;
   margin: 0;
 }
 
@@ -551,6 +554,32 @@ nav > a.active::after,
 
 .ej-strip-arrow.prev { left: 10px; }
 .ej-strip-arrow.next { right: 10px; }
+
+.ej-strip-dots {
+  position: absolute;
+  left: 50%;
+  bottom: 24px;
+  z-index: 6;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+}
+
+.ej-strip-dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.55);
+  cursor: pointer;
+}
+
+.ej-strip-dot.active {
+  width: 28px;
+  border-radius: 999px;
+  background: #FFFFFF;
+}
 
 /* ==========================================================================
    Section 2 : Titre Centré + 6 Cercles Catégories (Exactement comme Ejem)
@@ -1156,8 +1185,6 @@ footer {
    ========================================================================== */
 
 @media (max-width: 1024px) {
-  .ej-strip-slide { grid-template-columns: repeat(3, 1fr); }
-  .ej-strip-card:nth-child(n+4) { display: none; }
   .ej-cat-row { grid-template-columns: repeat(3, 1fr); }
   .hdr-mini-search { width: 155px; }
   .ej-bento-ambition, .ej-bento-stat1, .ej-bento-zero, .ej-bento-stock { grid-column: span 6; }
@@ -1167,9 +1194,13 @@ footer {
 @media (max-width: 768px) {
   .hdr-top, nav, .hdr-mini-search { display: none; }
   .w { padding: 0 16px; }
-  .ej-strip-slide { grid-template-columns: repeat(2, 1fr); }
-  .ej-strip-card { height: 220px; }
-  .ej-strip-card:nth-child(n+3) { display: none; }
+  .ej-strip-card { height: 430px; }
+  .ej-strip-overlay {
+    background: linear-gradient(180deg, transparent 20%, rgba(7, 23, 35, 0.86) 100%);
+    justify-content: flex-end;
+    padding: 28px 24px;
+  }
+  .ej-strip-title { max-width: 300px; font-size: 36px; }
   .ej-cat-row { grid-template-columns: repeat(2, 1fr); gap: 12px; }
   .ej-cat-circle { width: 112px; height: 112px; }
   .ej-bento-ambition, .ej-bento-stat1, .ej-bento-zero, .ej-bento-stock, .ej-bento-img1 { grid-column: span 12; }

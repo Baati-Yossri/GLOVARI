@@ -410,9 +410,13 @@ const R = {};
 /* --- Carrousel Multi-Vignettes Verticales (Style Ejem Section 7) --- */
 const HERO_STRIP_SETS = [
   [
-    { tag: "Hygiène Sanitaire", title: "Papier & Distributeurs", href: "#/produits/hyg", img: "https://images.unsplash.com/photo-1584556812952-905ffd0c611a?auto=format&fit=crop&w=600&q=80" },
-    { tag: "CHR & Emballage", title: "Emballages & Gobelets", href: "#/produits/cui", img: "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=600&q=80" },
-    { tag: "Entretien Pro", title: "Détergents & Entretien", href: "#/produits/nett", img: "https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=600&q=80" }
+    { tag: "Hygiène Sanitaire", title: "Papier & Distributeurs", href: "#/produits/hyg", img: "https://images.unsplash.com/photo-1584556812952-905ffd0c611a?auto=format&fit=crop&w=1600&q=85" }
+  ],
+  [
+    { tag: "CHR & Emballage", title: "Emballages & Gobelets", href: "#/produits/cui", img: "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1600&q=85" }
+  ],
+  [
+    { tag: "Entretien Pro", title: "Détergents & Entretien", href: "#/produits/nett", img: "https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=1600&q=85" }
   ]
 ];
 
@@ -426,6 +430,9 @@ window.setHeroSlide = (idx, resetTimer = false) => {
     const dirSign = document.documentElement.dir === "rtl" ? 1 : -1;
     track.style.transform = `translateX(${dirSign * heroSlideIdx * 100}%)`;
   }
+  document.querySelectorAll(".ej-strip-dot").forEach((dot, i) => {
+    dot.classList.toggle("active", i === heroSlideIdx);
+  });
   if (resetTimer) startHeroCarousel();
 };
 
@@ -443,14 +450,41 @@ function startHeroCarousel() {
   }, 5500);
 }
 
+let heroWheelLocked = false;
+
+function setupHeroCarouselControls() {
+  const wrap = document.querySelector(".ej-strip-wrap");
+  if (!wrap) return;
+
+  wrap.onwheel = (event) => {
+    if (heroWheelLocked || Math.abs(event.deltaY) < 20) return;
+    event.preventDefault();
+    heroWheelLocked = true;
+    window.setHeroSlide(heroSlideIdx + (event.deltaY > 0 ? 1 : -1), true);
+    setTimeout(() => { heroWheelLocked = false; }, 900);
+  };
+
+  let touchStartX = 0;
+  wrap.ontouchstart = (event) => {
+    touchStartX = event.touches[0].clientX;
+  };
+  wrap.ontouchend = (event) => {
+    const deltaX = event.changedTouches[0].clientX - touchStartX;
+    if (Math.abs(deltaX) > 45) {
+      window.setHeroSlide(heroSlideIdx + (deltaX < 0 ? 1 : -1), true);
+    }
+  };
+}
+
 /* --- Page d'Accueil (Très proche de ejem-emballages.tn) --- */
 R["/"] = () => {
   setTimeout(startHeroCarousel, 50);
+  setTimeout(setupHeroCarouselControls, 50);
 
   return `
     <!-- 1. Carrousel Multi-Vignettes Verticales (Slide horizontal fluide) -->
     <section class="ej-strip-section">
-      <div class="w">
+      <div>
         <div class="ej-strip-wrap">
           <div class="ej-strip-viewport">
             <div class="ej-strip-track" style="transform: translateX(${(document.documentElement.dir === 'rtl' ? 1 : -1) * heroSlideIdx * 100}%);">
@@ -472,6 +506,11 @@ R["/"] = () => {
 
           <button type="button" class="ej-strip-arrow prev" onclick="setHeroSlide(heroSlideIdx - 1, true)" aria-label="Précédent">‹</button>
           <button type="button" class="ej-strip-arrow next" onclick="setHeroSlide(heroSlideIdx + 1, true)" aria-label="Suivant">›</button>
+          <div class="ej-strip-dots" aria-label="Choisir une gamme">
+            ${HERO_STRIP_SETS.map((set, i) => `
+              <button type="button" class="ej-strip-dot ${i === heroSlideIdx ? "active" : ""}" onclick="setHeroSlide(${i}, true)" aria-label="Afficher la gamme ${i + 1}"></button>
+            `).join("")}
+          </div>
         </div>
       </div>
     </section>
