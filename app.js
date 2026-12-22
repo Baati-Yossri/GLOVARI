@@ -441,22 +441,59 @@ window.moveHeroSlide = (direction) => {
 };
 
 let heroWheelLocked = false;
+let heroWheelDelta = 0;
+let heroWheelResetTimer;
+
+function advanceHeroWheel() {
+  if (heroWheelLocked || Math.abs(heroWheelDelta) < 45) return;
+
+  const direction = heroWheelDelta > 0 ? 1 : -1;
+  heroWheelDelta = 0;
+  if (!window.moveHeroSlide(direction)) return;
+
+  heroWheelLocked = true;
+  setTimeout(() => {
+    heroWheelLocked = false;
+    // Discard wheel momentum collected during the animation so one gesture
+    // cannot queue an unintended extra slide.
+    heroWheelDelta = 0;
+  }, 520);
+}
 
 function setupHeroCarouselControls() {
   const wrap = document.querySelector(".ej-strip-wrap");
   if (!wrap) return;
 
   wrap.onwheel = (event) => {
-    if (heroWheelLocked || Math.abs(event.deltaY) < 12) return;
+    if (Math.abs(event.deltaY) < 1) return;
 
-    if ((event.deltaY > 0 && heroSlideIdx < HERO_STRIP_SETS.length - 1) ||
-        (event.deltaY < 0 && heroSlideIdx > 0)) {
-      event.preventDefault();
-      event.stopPropagation();
-      heroWheelLocked = true;
-      window.moveHeroSlide(event.deltaY > 0 ? 1 : -1);
-      setTimeout(() => { heroWheelLocked = false; }, 850);
+    const direction = event.deltaY > 0 ? 1 : -1;
+    const canMove = direction > 0
+      ? heroSlideIdx < HERO_STRIP_SETS.length - 1
+      : heroSlideIdx > 0;
+    if (!canMove) {
+      heroWheelDelta = 0;
+      return;
     }
+
+    // Keep page scrolling inside the carousel while another slide is available.
+    event.preventDefault();
+    event.stopPropagation();
+
+    // Ignore additional wheel momentum until the current slide has settled.
+    if (heroWheelLocked) {
+      heroWheelDelta = 0;
+      return;
+    }
+
+    // Let small trackpad events build into one intentional gesture.
+    heroWheelDelta += event.deltaY;
+    heroWheelDelta = Math.max(-90, Math.min(90, heroWheelDelta));
+    clearTimeout(heroWheelResetTimer);
+    heroWheelResetTimer = setTimeout(() => {
+      if (!heroWheelLocked) heroWheelDelta = 0;
+    }, 160);
+    advanceHeroWheel();
   };
 
   let touchStartX = 0;
