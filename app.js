@@ -16,7 +16,7 @@ const T = {
     ],
     h1: "Tous vos achats professionnels.",
     h1Sub: "Un interlocuteur unique, un devis groupé aux meilleurs prix.",
-    hp: "Hygiène, propreté, fournitures de bureau, cuisine, hôtellerie et quincaillerie : regroupez tous vos besoins auprès d'un partenaire de confiance en Tunisie pour un devis négocié direct usine et une livraison groupée.",
+    hp: "Papier et distributeurs, emballages et gobelets, détergents et entretien : centralisez vos achats professionnels auprès d'un partenaire de confiance en Tunisie.",
     c1: "Préparer ma demande de devis",
     c2: "Explorer le catalogue",
     c3: "Importer ma liste d'achat",
@@ -33,7 +33,7 @@ const T = {
     ],
     h1: "All your business purchasing.",
     h1Sub: "A single partner, an optimized bulk quotation.",
-    hp: "Hygiene, cleaning, office supplies, foodservice, hotel supplies and hardware: centralize all your company procurement with a single trusted partner in Tunisia for factory-direct prices.",
+    hp: "Paper and dispensers, packaging and cups, detergents and maintenance: centralize your professional purchasing with one trusted partner in Tunisia.",
     c1: "Request a quote",
     c2: "Browse catalogue",
     c3: "Import shopping list",
@@ -50,7 +50,7 @@ const T = {
     ],
     h1: "كل مشترياتكم المهنية.",
     h1Sub: "محاور ومزود واحد، عرض سعر شامل بأفضل الأسعار.",
-    hp: "النظافة، التعقيم، المكتبية، المطاعم، الفندقة ومواد الصيانة: GLovari تجمع وتفاوض كل احتياجاتكم لدى شريك واحد بأسعار المصنع مع التوصيل لكل مناطق تونس.",
+    hp: "الورق والموزعات والتغليف والأكواب والمنظفات والصيانة: اجمعوا مشترياتكم المهنية لدى شريك واحد موثوق في تونس.",
     c1: "اطلب عرض سعر",
     c2: "تصفح الدليل",
     c3: "استيراد قائمة المشتريات",
@@ -65,75 +65,43 @@ const tr = () => T[L] || T.fr;
 
 // --- Données Produits & Catégories Enrichies (Photos & Métadonnées) ---
 const CATS = [
-  ["nett", "🧴", "Nettoyage & Entretien", "Détergents, désinfectants virucides, sols, vitres, matériel de propreté"],
-  ["hyg", "🧻", "Hygiène & Sanitaire", "Papier jumbo, essuie-mains pliés, savons, distributeurs, gel hydro"],
-  ["bur", "📎", "Fournitures de Bureau", "Papier reprographie A4/A3, stylos, classeurs, archivage, toners"],
-  ["cui", "🍽", "Cuisine & Restauration", "Vaisselle, emballages alimentaires, film étirable, dégraissants"],
-  ["hot", "🏨", "Hôtellerie & Riads", "Housekeeping, buanderie, linge, kits d'accueil & amenities prestige"],
-  ["que", "🎨", "Quincaillerie & Peinture", "Peintures pro int/ext, enduits, colles, abrasifs, fixations"]
+  ["hyg", "🧻", "Papier & Distributeurs", "Papier hygiénique, essuie-mains, savons et distributeurs"],
+  ["cui", "🥤", "Emballages & Gobelets", "Gobelets, vaisselle jetable, emballages alimentaires et film alimentaire"],
+  ["nett", "🧴", "Détergents & Entretien", "Détergents, désinfectants, microfibres et produits d'entretien"]
 ];
+const ACTIVE_CATS = ["hyg", "cui", "nett"];
 
 const CAT_META = {
   nett: {
-    name: "Nettoyage & Entretien",
+    name: "Détergents & Entretien",
     icon: "🧴",
-    tagline: "Propreté industrielle & surfaces",
-    desc: "Détergents, désinfectants virucides, microfibres, chariots de ménage et javel concentrée",
-    tags: ["Détergents", "Désinfectants", "Microfibres", "Javel 5L"],
+    tagline: "Entretien professionnel & hygiène",
+    desc: "Détergents professionnels, désinfectants, javel concentrée et microfibres",
+    tags: ["Détergents", "Désinfectants", "Microfibres", "Javel"],
     img: "https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=700&q=80",
     color: "#0D9488",
     gradient: "linear-gradient(135deg, rgba(13, 148, 136, 0.88), rgba(11, 25, 44, 0.94))"
   },
   hyg: {
-    name: "Hygiène & Sanitaire",
+    name: "Papier & Distributeurs",
     icon: "🧻",
-    tagline: "Consommables sanitaires & lavage",
-    desc: "Papier jumbo pro, essuie-mains pliés en Z, savons liquides 5L, distributeurs muraux",
-    tags: ["Papier Jumbo", "Essuie-mains", "Savon 5L", "Gel"],
+    tagline: "Consommables sanitaires professionnels",
+    desc: "Papier jumbo, essuie-mains, savons liquides et distributeurs muraux",
+    tags: ["Papier Jumbo", "Essuie-mains", "Savon", "Distributeurs"],
     img: "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=700&q=80",
     color: "#0284C7",
     gradient: "linear-gradient(135deg, rgba(2, 132, 199, 0.88), rgba(11, 25, 44, 0.94))"
   },
-  bur: {
-    name: "Fournitures de Bureau",
-    icon: "📎",
-    tagline: "Papeterie & gestion d'entreprise",
-    desc: "Papier A4 80g zéro bourrage, stylos, classeurs à levier, chemises et toners laser",
-    tags: ["Papier A4 80g", "Classeurs", "Toners", "Stylos"],
-    img: "https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=700&q=80",
-    color: "#4F46E5",
-    gradient: "linear-gradient(135deg, rgba(79, 70, 229, 0.88), rgba(11, 25, 44, 0.94))"
-  },
   cui: {
-    name: "Cuisine & Restauration",
-    icon: "🍽",
+    name: "Emballages & Gobelets",
+    icon: "🥤",
     tagline: "Consommables CHR & emballages",
-    desc: "Film étirable pro 300m, vaisselle kraft, gobelets café, dégraissants four et plonge",
-    tags: ["Film étirable 300m", "Gobelets kraft", "Dégraissants"],
+    desc: "Gobelets, emballages alimentaires, vaisselle jetable et film alimentaire",
+    tags: ["Gobelets", "Emballages", "Vaisselle jetable", "Film alimentaire"],
     img: "https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=700&q=80",
     color: "#EA580C",
     gradient: "linear-gradient(135deg, rgba(234, 88, 12, 0.88), rgba(11, 25, 44, 0.94))"
   },
-  hot: {
-    name: "Hôtellerie & Riads",
-    icon: "🏨",
-    tagline: "Housekeeping & accueil prestige",
-    desc: "Kits de bienvenue complets, flacons cosmétiques, savonnettes d'accueil, linge et buanderie",
-    tags: ["Kits amenities", "Savonnettes hôtel", "Linge"],
-    img: "https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=700&q=80",
-    color: "#BE185D",
-    gradient: "linear-gradient(135deg, rgba(190, 24, 93, 0.88), rgba(11, 25, 44, 0.94))"
-  },
-  que: {
-    name: "Quincaillerie & Peinture",
-    icon: "🎨",
-    tagline: "Rénovation & maintenance des locaux",
-    desc: "Peintures mates lavables 25kg, enduits, adhésifs industriels, rouleaux et outillage pro",
-    tags: ["Peinture mate 25kg", "Enduits", "Rouleaux", "Adhésifs"],
-    img: "https://images.unsplash.com/photo-1589939705384-5185137a7f0f?auto=format&fit=crop&w=700&q=80",
-    color: "#D97706",
-    gradient: "linear-gradient(135deg, rgba(217, 119, 6, 0.88), rgba(11, 25, 44, 0.94))"
-  }
 };
 
 // --- Icônes vectorielles sur-mesure par famille (Style Ejem) ---
@@ -222,19 +190,13 @@ function getProdImg(p) {
 const CG = {
   nett: ["#DBEAFE", "#BFDBFE"],
   hyg:  ["#CCFBF1", "#99F6E4"],
-  bur:  ["#EDE9FE", "#DDD6FE"],
-  cui:  ["#FEF3C7", "#FDE68A"],
-  hot:  ["#FCE7F3", "#FBCFE8"],
-  que:  ["#FFEDD5", "#FED7AA"]
+  cui:  ["#FEF3C7", "#FDE68A"]
 };
 
 const SUBS = {
   nett: ["Détergent", "Désinfectant", "Microfibres", "Javel", "Chariot"],
-  hyg:  ["Papier", "Essuie-mains", "Gel", "Savon"],
-  bur:  ["Papier", "Toner", "Classeur"],
-  cui:  ["Assiettes", "Film", "Gobelets"],
-  hot:  ["Kit amenities", "Linge"],
-  que:  ["Peinture", "Primaire", "Enduit", "Laque", "Vernis", "Colle", "Silicone", "Rouleaux", "Abrasif", "Vis", "Ruban"]
+  hyg:  ["Papier", "Essuie-mains", "Gel", "Savon", "Distributeur"],
+  cui:  ["Gobelets", "Emballages", "Vaisselle", "Film"]
 };
 
 // ==========================================================================
@@ -243,24 +205,21 @@ const SUBS = {
 let P = [];
 
 const SEC = [
-  ["hotel", "🏨", "Hôtel & Résidence", ["hot", "hyg", "nett", "cui", "que"], ["Nettoyage chambres", "Produits sanitaires", "Papier jumbo", "Housekeeping", "Cuisine", "Buanderie", "Amenities"]],
-  ["resto", "🍽", "Restaurant & Traiteur", ["cui", "nett", "hyg", "que"], ["Vaisselle", "Emballages", "Dégraissants four", "Hygiène HACCP"]],
-  ["cafe", "☕", "Café & Salon de thé", ["cui", "hyg", "nett"], ["Gobelets & tasses", "Essuie-mains", "Sacs poubelle", "Produits plonge"]],
-  ["ecole", "🏫", "Établissement Scolaire", ["hyg", "bur", "nett", "que"], ["Papier toilette", "Fournitures pédagogiques", "Désinfection", "Savons liquides"]],
-  ["admin", "🏢", "Administration & Bureaux", ["bur", "hyg", "nett", "que"], ["Papier A4 / A3", "Toners compatibles", "Entretien locaux", "Sanitaires"]],
-  ["clinique", "🏥", "Clinique & Cabinet Médical", ["hyg", "nett"], ["Désinfectants de surface", "Gel hydroalcoolique", "Gants & EPI", "Sacs DASRI"]],
-  ["nettoyage", "🧹", "Société de Propreté", ["nett", "hyg", "que"], ["Détergents en gros volume", "Microfibres pro", "Monobrosse & raclettes", "Sacs poubelle forts"]],
-  ["industrie", "🏭", "Industrie & Usine", ["nett", "hyg", "bur", "que"], ["Dégraissants mécaniques", "Essuyage industriel", "EPI & maintenance", "Peinture marquage"]],
-  ["commerce", "🏪", "Commerce & Grande Surface", ["bur", "hyg", "nett", "que"], ["Papier thermique", "Étiquetage", "Entretien quotidien", "Papeterie"]],
-  ["entreprise", "💼", "PME & Siège Social", ["bur", "hyg", "nett", "cui", "que"], ["Consommables bureau", "Entretien cuisine/cafétéria", "Hygiène personnel", "Peinture locaux"]]
+  ["hotel", "🏨", "Hôtel & Résidence", ["hyg", "nett", "cui"], ["Produits sanitaires", "Papier jumbo", "Nettoyage chambres", "Emballages", "Gobelets"]],
+  ["resto", "🍽", "Restaurant & Traiteur", ["cui", "nett", "hyg"], ["Vaisselle jetable", "Emballages", "Gobelets", "Détergents", "Hygiène HACCP"]],
+  ["cafe", "☕", "Café & Salon de thé", ["cui", "hyg", "nett"], ["Gobelets", "Essuie-mains", "Sacs poubelle", "Produits entretien"]],
+  ["ecole", "🏫", "Établissement Scolaire", ["hyg", "nett"], ["Papier toilette", "Désinfection", "Savons", "Essuie-mains"]],
+  ["clinique", "🏥", "Clinique & Cabinet Médical", ["hyg", "nett"], ["Désinfectants de surface", "Gel hydroalcoolique", "Papier hygiénique", "Essuie-mains"]],
+  ["nettoyage", "🧹", "Société de Propreté", ["nett", "hyg"], ["Détergents en gros volume", "Microfibres", "Papier", "Sacs poubelle"]],
+  ["industrie", "🏭", "Industrie & Usine", ["nett", "hyg", "cui"], ["Dégraissants mécaniques", "Essuyage industriel", "Emballages", "Produits hygiène"]],
+  ["commerce", "🏪", "Commerce & Grande Surface", ["hyg", "nett", "cui"], ["Emballages", "Entretien quotidien", "Hygiène sanitaire", "Gobelets"]],
+  ["entreprise", "💼", "PME & Siège Social", ["hyg", "nett", "cui"], ["Consommables sanitaires", "Entretien cuisine", "Hygiène personnel", "Emballages"]]
 ];
 
 const SUP = [
-  ["Tunisie Hygiène SA", "Hygiène & Nettoyage", "Principal", "Tunis", "Sami B.", "30 j fin de mois", 5],
-  ["Papyrus Import", "Fournitures & Papier", "Principal", "Sfax", "Leila M.", "Comptant -3%", 3],
-  ["HôtelPro Supply", "Hôtellerie & Cuisine", "Secondaire", "Sousse", "Karim T.", "45 j", 7],
-  ["ChimiTun", "Chimie professionnelle", "Actif", "Ben Arous", "Nour H.", "30 j", 4],
-  ["PrintLine", "Consommables IT & Toners", "En attente", "Tunis", "Walid R.", "Comptant", 6]
+  ["Tunisie Hygiène SA", "Papier & Distributeurs", "Principal", "Tunis", "Sami B.", "30 j fin de mois", 5],
+  ["Packaging Tunisie", "Emballages & Gobelets", "Principal", "Sousse", "Karim T.", "45 j", 7],
+  ["ChimiTun", "Détergents & Entretien", "Actif", "Ben Arous", "Nour H.", "30 j", 4]
 ];
 
 const CONTACT = {
@@ -451,18 +410,9 @@ const R = {};
 /* --- Carrousel Multi-Vignettes Verticales (Style Ejem Section 7) --- */
 const HERO_STRIP_SETS = [
   [
-    { tag: "Nettoyage Pro", title: "Détergents & Désinfectants", href: "#/produits/nett", img: "https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=600&q=80" },
-    { tag: "Hygiène Sanitaire", title: "Papier Jumbo & Savons", href: "#/produits/hyg", img: "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=600&q=80" },
-    { tag: "Cuisine & CHR", title: "Emballages & Films Pro", href: "#/produits/cui", img: "https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=600&q=80" },
-    { tag: "Bureautique", title: "Papeterie & Papier A4", href: "#/produits/bur", img: "https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=600&q=80" },
-    { tag: "Hôtellerie", title: "Kits d'Accueil & Prestige", href: "#/produits/hot", img: "https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=600&q=80" }
-  ],
-  [
-    { tag: "Quincaillerie", title: "Peintures & Rénovation", href: "#/produits/que", img: "https://images.unsplash.com/photo-1589939705384-5185137a7f0f?auto=format&fit=crop&w=600&q=80" },
-    { tag: "Logistique B2B", title: "Stock Permanent Tunis", href: "#/produits", img: "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=600&q=80" },
-    { tag: "Restauration", title: "Gobelets & Vaisselle", href: "#/secteur/resto", img: "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=600&q=80" },
-    { tag: "Cliniques & Santé", title: "Normes Virucides EN", href: "#/secteur/clinique", img: "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=600&q=80" },
-    { tag: "Sourcing Express", title: "Devis Groupé sous 2h", href: "#/demande", img: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=600&q=80" }
+    { tag: "Hygiène Sanitaire", title: "Papier & Distributeurs", href: "#/produits/hyg", img: "https://images.unsplash.com/photo-1584556812952-905ffd0c611a?auto=format&fit=crop&w=600&q=80" },
+    { tag: "CHR & Emballage", title: "Emballages & Gobelets", href: "#/produits/cui", img: "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=600&q=80" },
+    { tag: "Entretien Pro", title: "Détergents & Entretien", href: "#/produits/nett", img: "https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=600&q=80" }
   ]
 ];
 
@@ -528,7 +478,7 @@ R["/"] = () => {
 
     <!-- 2. Titre Centré + 6 Cercles Catégories (Exactement comme Ejem) -->
     <section class="ej-cats-section w">
-      <h1 class="ej-main-h1">Importateur et distributeur B2B multi-catégories en Tunisie</h1>
+      <h1 class="ej-main-h1">Distributeur B2B de papier, emballages et produits d'entretien en Tunisie</h1>
 
       <div class="ej-cat-row">
         ${CATS.map(c => {
@@ -575,53 +525,6 @@ R["/"] = () => {
       </div>
     </section>
 
-    <!-- 4. Produits Phares & Best-Sellers -->
-    <section class="sec w" style="padding-top:10px;">
-      <div class="sec-header">
-        <div>
-          <h2><span class="ej-underline-title">Produits Phares</span></h2>
-          <p class="sub">Sélection de consommables professionnels disponibles sur devis groupé.</p>
-        </div>
-        <a class="btn s" href="#/produits">Tout le catalogue →</a>
-      </div>
-
-      <div class="g">
-        ${P.slice(0, 8).map(prodCard).join("")}
-      </div>
-    </section>
-
-    <!-- 5. Masonry 3 Blocs : Sourcing, Liste & Express (Exactement comme Ejem Sec 10) -->
-    <section class="ej-masonry2-section w">
-      <div class="ej-masonry2-grid">
-        <div class="ej-m2-photo">
-          <img src="https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=800&q=80" alt="Import de liste d'achat B2B" loading="lazy">
-        </div>
-
-        <div class="ej-m2-card ej-m2-light">
-          <span style="font-size:17px; font-weight:800; color:var(--pr); margin-bottom:6px;">Centralisez vos achats</span>
-          <strong style="font-size:14px; color:var(--tx-dark); margin-bottom:10px;">À PARTIR DE 1 DEMANDE</strong>
-          <p style="font-size:13px; color:var(--mu); margin:0 0 18px; line-height:1.5;">
-            Importez votre fichier Excel, PDF ou photo de bon de commande pour obtenir un devis groupé négocié.
-          </p>
-          <div>
-            <a class="btn p s" href="#/import">Importer ma liste</a>
-          </div>
-        </div>
-
-        <div class="ej-m2-card ej-m2-dark">
-          <span style="font-size:17px; font-weight:800; color:#86EFAC; margin-bottom:6px;">Soyez rapide</span>
-          <strong style="font-size:14px; color:#FFFFFF; margin-bottom:10px;">DEVIS CHIFFRÉ SOUS 2H</strong>
-          <p style="font-size:13px; color:#D1D5DB; margin:0 0 18px; line-height:1.5;">
-            Un conseiller dédié négocie vos tarifs directs usines et assure votre suivi sur WhatsApp au <b>+216 92 941 212</b>.
-          </p>
-          <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
-            <a class="btn p s" href="#/demande">Mon devis</a>
-            <a class="btn wa s" target="_blank" rel="noopener" href="https://wa.me/21692941212">💬 WhatsApp</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- 6. Nos Secteurs Clients (Style Nos Clients Ejem) -->
     <section class="sec w" style="padding-top:10px; text-align:center;">
       <h2 style="margin-bottom:24px;"><span class="ej-underline-title">Nos secteurs clients</span></h2>
@@ -661,7 +564,7 @@ R["/produits"] = (a) => {
       <p class="sub">Cherchez un besoin, pas une marque. Prix négociés sur mesure et livraison en gros volume.</p>
       
       <form class="sr" style="margin: 0 0 16px; max-width: none;" onsubmit="event.preventDefault(); qs = this.q.value; go()">
-        <input name="q" value="${qs}" placeholder="Rechercher par besoin : papier toilette, peinture, javel, toner…">
+        <input name="q" value="${qs}" placeholder="Rechercher : papier toilette, gobelet, emballage, javel…">
         <button class="btn p">🔎 Rechercher</button>
       </form>
 
@@ -1235,7 +1138,7 @@ window.saveProductFromForm = async (id) => {
     toast("Produit ajouté");
   }
   
-  P = await window.GLovariDB.getProducts();
+  P = (await window.GLovariDB.getProducts()).filter(p => ACTIVE_CATS.includes(p.cat));
   location.hash = "/admin/produits";
 };
 
@@ -1243,7 +1146,7 @@ window.deleteProduct = async (id) => {
   if (confirm("Supprimer ce produit du catalogue ?")) {
     await window.GLovariDB.deleteProduct(id);
     toast("Produit supprimé");
-    P = await window.GLovariDB.getProducts();
+    P = (await window.GLovariDB.getProducts()).filter(p => ACTIVE_CATS.includes(p.cat));
     go();
   }
 };
@@ -1392,7 +1295,7 @@ R["/apropos"] = () => `<section class="sec w"><h2>À propos</h2><p>GLovari X Dis
 async function go() {
   // Charger le catalogue au premier rendu ou s'il est vide
   if (P.length === 0 && window.GLovariDB) {
-    P = await window.GLovariDB.getProducts();
+    P = (await window.GLovariDB.getProducts()).filter(p => ["hyg", "cui", "nett"].includes(p.cat));
   }
 
   const hash = (location.hash || "#/").slice(1).split("/").filter(Boolean);

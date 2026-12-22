@@ -698,9 +698,7 @@ nav > a.active::after,
   line-height: 1.45;
 }
 
-/* ==========================================================================
-   Section 4 : Produits Phares & Catalogue
-   ========================================================================== */
+/* Catalogue styles */
 
 .sec { padding: 36px 0; }
 
@@ -912,49 +910,6 @@ nav > a.active::after,
 /* ==========================================================================
    Section 5 : Masonry 3 Blocs Import & Sur-Mesure (Exactement comme Ejem Sec 10)
    ========================================================================== */
-
-.ej-masonry2-section {
-  padding: 14px 0 40px;
-}
-
-.ej-masonry2-grid {
-  display: grid;
-  grid-template-columns: 5fr 3fr 4fr;
-  gap: 16px;
-  align-items: stretch;
-}
-
-.ej-m2-photo {
-  border-radius: 16px;
-  overflow: hidden;
-  min-height: 300px;
-}
-
-.ej-m2-photo img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-.ej-m2-card {
-  border-radius: 16px;
-  padding: 28px 22px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  text-align: center;
-}
-
-.ej-m2-light {
-  background: var(--surface);
-  border: 1px solid var(--bd);
-}
-
-.ej-m2-dark {
-  background: var(--nv);
-  color: #FFFFFF;
-}
 
 /* ==========================================================================
    Section 6 : Nos Secteurs Clients
@@ -1207,7 +1162,6 @@ footer {
   .hdr-mini-search { width: 155px; }
   .ej-bento-ambition, .ej-bento-stat1, .ej-bento-zero, .ej-bento-stock { grid-column: span 6; }
   .ej-bento-img1 { grid-column: span 12; grid-row: auto; min-height: 240px; }
-  .ej-masonry2-grid { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 768px) {
