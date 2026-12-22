@@ -421,8 +421,6 @@ const HERO_STRIP_SETS = [
 ];
 
 let heroSlideIdx = 0;
-let heroSlideTimer = null;
-
 window.setHeroSlide = (idx, resetTimer = false) => {
   heroSlideIdx = (idx + HERO_STRIP_SETS.length) % HERO_STRIP_SETS.length;
   const track = document.querySelector(".ej-strip-track");
@@ -433,22 +431,14 @@ window.setHeroSlide = (idx, resetTimer = false) => {
   document.querySelectorAll(".ej-strip-dot").forEach((dot, i) => {
     dot.classList.toggle("active", i === heroSlideIdx);
   });
-  if (resetTimer) startHeroCarousel();
 };
 
-function startHeroCarousel() {
-  if (heroSlideTimer) clearInterval(heroSlideTimer);
-  heroSlideTimer = setInterval(() => {
-    const wrap = document.querySelector(".ej-strip-wrap");
-    if (!wrap) {
-      clearInterval(heroSlideTimer);
-      return;
-    }
-    if (!wrap.matches(":hover")) {
-      window.setHeroSlide(heroSlideIdx + 1);
-    }
-  }, 5500);
-}
+window.moveHeroSlide = (direction) => {
+  const nextIndex = Math.max(0, Math.min(HERO_STRIP_SETS.length - 1, heroSlideIdx + direction));
+  if (nextIndex === heroSlideIdx) return false;
+  window.setHeroSlide(nextIndex, true);
+  return true;
+};
 
 let heroWheelLocked = false;
 
@@ -457,28 +447,49 @@ function setupHeroCarouselControls() {
   if (!wrap) return;
 
   wrap.onwheel = (event) => {
-    if (heroWheelLocked || Math.abs(event.deltaY) < 20) return;
-    event.preventDefault();
-    heroWheelLocked = true;
-    window.setHeroSlide(heroSlideIdx + (event.deltaY > 0 ? 1 : -1), true);
-    setTimeout(() => { heroWheelLocked = false; }, 900);
+    if (heroWheelLocked || Math.abs(event.deltaY) < 12) return;
+
+    if ((event.deltaY > 0 && heroSlideIdx < HERO_STRIP_SETS.length - 1) ||
+        (event.deltaY < 0 && heroSlideIdx > 0)) {
+      event.preventDefault();
+      event.stopPropagation();
+      heroWheelLocked = true;
+      window.moveHeroSlide(event.deltaY > 0 ? 1 : -1);
+      setTimeout(() => { heroWheelLocked = false; }, 850);
+    }
   };
 
   let touchStartX = 0;
+  let touchStartY = 0;
   wrap.ontouchstart = (event) => {
     touchStartX = event.touches[0].clientX;
+    touchStartY = event.touches[0].clientY;
   };
   wrap.ontouchend = (event) => {
     const deltaX = event.changedTouches[0].clientX - touchStartX;
-    if (Math.abs(deltaX) > 45) {
-      window.setHeroSlide(heroSlideIdx + (deltaX < 0 ? 1 : -1), true);
+    const deltaY = event.changedTouches[0].clientY - touchStartY;
+    if (Math.abs(deltaX) > 45 || Math.abs(deltaY) > 45) {
+      if (Math.abs(deltaX) > Math.abs(deltaY)) {
+        window.moveHeroSlide(deltaX < 0 ? 1 : -1);
+      } else {
+        window.moveHeroSlide(deltaY < 0 ? 1 : -1);
+      }
+    }
+  };
+
+  document.onkeydown = (event) => {
+    const wrapVisible = document.querySelector(".ej-strip-wrap");
+    if (!wrapVisible) return;
+    if (event.key === "ArrowRight" || event.key === "ArrowDown") {
+      if (window.moveHeroSlide(1)) event.preventDefault();
+    } else if (event.key === "ArrowLeft" || event.key === "ArrowUp") {
+      if (window.moveHeroSlide(-1)) event.preventDefault();
     }
   };
 }
 
 /* --- Page d'Accueil (Très proche de ejem-emballages.tn) --- */
 R["/"] = () => {
-  setTimeout(startHeroCarousel, 50);
   setTimeout(setupHeroCarouselControls, 50);
 
   return `

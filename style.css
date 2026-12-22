@@ -456,23 +456,28 @@ nav > a.active::after,
 
 .ej-strip-wrap {
   position: relative;
+  height: calc(100vh - 66px);
+  height: calc(100svh - 66px);
 }
 
 .ej-strip-viewport {
   overflow: hidden;
   border-radius: 0;
   width: 100%;
+  height: 100%;
 }
 
 .ej-strip-track {
   display: flex;
-  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  height: 100%;
+  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
   will-change: transform;
 }
 
 .ej-strip-slide {
   flex: 0 0 100%;
   width: 100%;
+  height: 100%;
   display: grid;
   grid-template-columns: 1fr;
   gap: 0;
@@ -480,8 +485,7 @@ nav > a.active::after,
 
 .ej-strip-card {
   position: relative;
-  height: clamp(430px, 62vw, 620px);
-  max-height: 620px;
+  height: 100%;
   border-radius: 0;
   overflow: hidden;
   display: block;
@@ -1194,7 +1198,7 @@ footer {
 @media (max-width: 768px) {
   .hdr-top, nav, .hdr-mini-search { display: none; }
   .w { padding: 0 16px; }
-  .ej-strip-card { height: 430px; }
+  .ej-strip-wrap { height: calc(100svh - 66px); }
   .ej-strip-overlay {
     background: linear-gradient(180deg, transparent 20%, rgba(7, 23, 35, 0.86) 100%);
     justify-content: flex-end;
